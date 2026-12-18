@@ -216,16 +216,28 @@ export function attachOuterLayers(nodes: SkeletonNodes, d: RigDims, s: Character
       addMesh(nodes.hairMount, roundedBox(0.042, 0.12, 0.085, 0.018), hairM, [side * (d.headR * 0.91), 0.055, -0.012]);
     }
     if (s.hair === "pompadour") {
-      addMesh(nodes.hairMount, roundedBox(0.32, 0.135, 0.25, 0.062), hairM, [0.02, d.headR * 0.90, 0.02], [-0.12, 0, -0.09]);
+      // Sculpted layered editorial quiff (swept organic crest + temple fade — zero boxy bricks!)
+      addMesh(nodes.hairMount, new THREE.SphereGeometry(d.headR * 1.05, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.46), hairM, [0, 0.04, -0.025], [-0.40, 0, 0], [0.98, 1.0, 0.86]);
+      addMesh(nodes.hairMount, new THREE.SphereGeometry(0.115, 18, 14), hairM, [-0.04, d.headR * 0.86, 0.045], [0.1, 0, 0.18], [1.28, 0.72, 1.08]);
+      addMesh(nodes.hairMount, new THREE.SphereGeometry(0.105, 18, 14), hairM, [0.07, d.headR * 0.92, 0.065], [-0.15, 0, -0.22], [1.25, 0.78, 1.12]);
+      addMesh(nodes.hairMount, new THREE.SphereGeometry(0.08, 16, 12), hairM, [0.145, d.headR * 0.78, 0.04], [0, 0, -0.35], [0.95, 0.72, 0.95]);
     } else if (s.hair === "curls") {
       // Layered sculpted curls sitting high along hairline ABOVE eyebrows!
       for (const [cx, cy, cz, r] of [[-0.14, 0.18, 0.04, 0.072], [-0.04, 0.225, 0.055, 0.082], [0.07, 0.215, 0.05, 0.080], [0.15, 0.165, 0.035, 0.068]] as const) {
         addMesh(nodes.hairMount, new THREE.SphereGeometry(r, 14, 12), hairM, [cx, cy, cz]);
       }
     } else if (s.hair === "wavyBob") {
+      // Full chic sculpted wavy bob: lush crown volume + side-swept bangs + curved temple waves!
+      addMesh(nodes.hairMount, new THREE.SphereGeometry(d.headR * 1.09, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.50), hairM, [0, 0.035, -0.02], [-0.28, 0, 0], [1.03, 1.04, 0.92]);
+      // Side-swept bangs sitting cleanly above eyebrows
+      addMesh(nodes.hairMount, new THREE.SphereGeometry(0.115, 18, 14), hairM, [-0.085, d.headR * 0.72, 0.095], [0, 0, 0.28], [1.35, 0.56, 0.85]);
+      addMesh(nodes.hairMount, new THREE.SphereGeometry(0.095, 18, 14), hairM, [0.095, d.headR * 0.68, 0.092], [0, 0, -0.32], [1.22, 0.54, 0.82]);
+      // Tapered flowing shoulder waves curving cleanly along cheeks & back
       for (const side of [-1, 1]) {
-        addMesh(nodes.hairMount, roundedBox(0.10, 0.27, 0.17, 0.045), hairM, [side * 0.195, -0.01, -0.045]);
+        addMesh(nodes.hairMount, new THREE.SphereGeometry(0.085, 16, 12), hairM, [side * 0.185, 0.05, -0.02], [0, 0, side * 0.18], [0.78, 1.48, 0.95]);
+        addMesh(nodes.hairMount, new THREE.SphereGeometry(0.088, 16, 12), hairM, [side * 0.175, -0.10, -0.045], [0, 0, side * -0.14], [0.85, 1.25, 0.95]);
       }
+      addMesh(nodes.hairMount, new THREE.SphereGeometry(0.165, 18, 14), hairM, [0, -0.05, -0.125], [0, 0, 0], [1.22, 1.15, 0.72]);
     } else if (s.hair === "shortCrop" || s.hair === "slickBack") {
       if (s.hat === "crown") {
         // Regal swept royal side-parted hairline neatly below crown rim!

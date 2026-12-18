@@ -16,26 +16,34 @@ description: Build 2K (1440x2560, 30fps) vertical animated story Shorts in pure 
 RaghuClips/
 ├── SKILL.md                          # Master A-Z AI production skill (this file)
 ├── NOTICE.md & LICENSE-mr-omi        # MIT license & upstream attribution
-├── docs/                             # 5-Try verified visual evolution stills (try1_xray -> try5)
+├── references/                       # 5 MODULAR STEP-BY-STEP PRODUCTION MANUALS (read only the step you need!)
+│   ├── 01_SCRIPT_AND_SARCASM.md      # 8-beat viral script formula, 3.6-3.8 w/s cadence, sarcasm & quotes
+│   ├── 02_3LAYER_NODE_RIG_AND_ACTING.md # 3-layer node rig, IK targets, actingLibrary.ts & 3-point lighting
+│   ├── 03_CODED_PROPS_AND_4PLANE_SETS.md # All 21 CodedProps, SmoothBuilder, painted.ts, 4-plane depth & cutaways
+│   ├── 04_FLYING_CAMERA_AND_CUTS.md  # Exact distance/FOV/stop tables, splineFly(), snapZoom(), whipReveal()
+│   └── 05_AUDIO_CAPTIONS_AND_QA.md   # prep_voice.py, -14.1 LUFS audio, 74% captions, 2K render & known fixes
+├── docs/                             # 5-Try verified visual evolution stills (nautical + urban café plaza!)
 └── engine/
+    ├── index.ts                      # Single barrel export for the entire RaghuClips engine
     ├── rig/                          # PURE THREE.JS 3-LAYER NODE-CONNECTED 2.5D CHARACTER RIG
     │   ├── skeletonNodes.ts          # Layer 1: Connected THREE.Group bone hierarchy + analytic 2-bone IK + X-Ray debug
     │   ├── outerLayers.ts            # Layer 2 & 3: Silky 28-pt lathe head, seamless tailored coat, hats, hair + cel/rim + inkHull
     │   ├── faceRig.ts                # Curved 2.5D graphic face plane: colored irises, 10 emotions, sweatdrop, VOICE_RMS lip-sync
     │   ├── characterRig.ts           # Unified createCharacterRig() API + attachToNode() + worldPosOf()
+    │   ├── actingLibrary.ts          # 9 ready-to-use IK acting poses + autoBlink() + blendPose() + gavelSlam()
     │   └── castLibrary.ts            # 8 named original main & side characters (Henrik, Gustav, Nils, Leo, Mira, Otto, Priya, Citizen)
-    ├── world/                        # SMOOTH HAND-PAINTED 3D WORLD, CODED PROPS & FLYING CAMERAS
+    ├── world/                        # SMOOTH HAND-PAINTED 3D WORLD, 21 CODED PROPS & FLYING CAMERAS
     │   ├── palette.ts                # 5 curated graphic-novel moods (editorialDay, royalAmber, stormLantern, sunsetCoral, noirMidnight)
     │   ├── inkHull.ts                # Smooth-normal corner-sealed inverted-hull colored ink outlines (#1a1326)
     │   ├── painted.ts                # 1024px deterministic triplanar paintedWood, paintedStone, paintedTile, paintedPlaster, paintedMetal
     │   ├── builder.ts                # SmoothBuilder using RoundedBoxGeometry (never blocky low-poly!)
-    │   ├── props.ts                  # 17 Coded Animated Props (strict outline + SWATCH colors + named anchors + animate(t))
+    │   ├── props.ts                  # 21 Coded Animated Props (nautical, palace, urban café/plaza, cutaway & hand-held props)
     │   ├── sea.ts                    # GLSL animated painted ocean with buoyancy sea.height(), comma strokes & hull wakes
     │   ├── cloth.ts                  # Self-contained wind-billowing backlit cloth & striped sails
     │   ├── rope.ts                   # Single-draw-call catenary ropes, floor coils & swaying ratlines
     │   ├── setcraft.ts               # Volumetric god-rays, arched windows, heraldic banners, curling storm wave, readable cards
     │   ├── camera.ts                 # Flying 3D Catmull-Rom splineFly() + snapZoom, whipReveal, dollyMove, orbitArc, beatHold, kicks
-    │   ├── vfx.ts                    # 2D comic VFX (fire, explosion, muzzle flash, splinters, exclaim, speedlines)
+    │   ├── vfx.ts                    # Self-contained 2D comic VFX (fire, explosion, muzzle flash, splinters, exclaim, speedlines)
     │   └── Captions.tsx              # Active word-by-word pop captions at 74% lower-third safe zone
     ├── stories/                      # STORY BANK & CAST PAIRING TEMPLATES
     │   ├── STORY_BANK.md             # 5 original viral-ready story blueprints with hooks, sarcasm, analogies & callbacks

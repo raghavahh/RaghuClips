@@ -1,114 +1,157 @@
-// Global Reusable 2D Comic VFX Library (for ALL videos, rendered on NOINK layer)
-// Inspired by the 34-video craft study: crisp plum/black ink outlines, saturated flat fills, animated on ones.
-import { Pen, INK } from "./toon";
+// RAGHUCLIPS · ENGINE/WORLD · SELF-CONTAINED 2D GRAPHIC-NOVEL VFX SPRITE LIBRARY
+// Zero legacy dependencies — draws crisp ink-outlined comic VFX directly onto CanvasRenderingContext2D
+// (mount on NOINK Three.js PlaneGeometry cards for torches, blasts, gunshots, splinters, shock badges & speedlines!).
 
-type P2 = [number, number];
-const rad = (d: number) => (d * Math.PI) / 180;
+export const VFX_INK = "#1a1326";
 
-/** Flickering 2D cartoon torch / campfire flame on 300x400 canvas; t = continuous seconds */
-export const fxFire = (p: Pen, t: number) => {
-  const sway = Math.sin(t * 14) * 18;
-  const stretch = 1 + 0.14 * Math.sin(t * 21);
-  // Outer red-orange flame
-  p.poly([
-    [150, 350], [72, 290], [64, 200], [110, 150],
-    [150 + sway, 360 - 300 * stretch],
-    [195, 145], [236, 205], [228, 290],
-  ], "#ff5a1f", 10);
-  // Mid bright orange-yellow core
-  p.poly([
-    [150, 338], [98, 285], [105, 215],
-    [150 + sway * 0.65, 345 - 210 * stretch],
-    [198, 220], [202, 285],
-  ], "#ffb82e", 0);
-  // Hot white-yellow heart
-  p.ell(150 + sway * 0.25, 286, 32, 42 * stretch, "#fff5b8", 0);
-};
-
-/** Gunshot / cannon muzzle blast + billowing smoke on 500x500 canvas; t in 0..1 */
-export const fxMuzzleFlash = (p: Pen, t: number) => {
-  const cx = 120, cy = 250;
-  if (t < 0.35) {
-    const s = 1 - t / 0.35;
-    const pts: P2[] = [];
-    for (let i = 0; i < 12; i++) {
-      const a = rad(-75 + (i * 150) / 11);
-      const r = (i % 2 ? 230 : 95) * s;
-      pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
-    }
-    p.poly([[cx, cy], ...pts], "#ff8822", 8);
-    p.ell(cx + 35 * s, cy, 55 * s, 38 * s, "#fff7c2", 0);
+function drawPoly(
+  g: CanvasRenderingContext2D,
+  pts: [number, number][],
+  fill: string,
+  stroke = VFX_INK,
+  lw = 7
+) {
+  g.beginPath();
+  pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+  g.closePath();
+  g.fillStyle = fill;
+  g.fill();
+  if (lw > 0) {
+    g.strokeStyle = stroke;
+    g.lineWidth = lw;
+    g.lineJoin = "round";
+    g.stroke();
   }
-  // Expanding cartoon smoke cloud
-  for (let i = 0; i < 6; i++) {
-    const u = Math.min(1, t * 1.4);
-    const x = cx + 60 + u * (110 + i * 38);
-    const y = cy + Math.sin(i * 2.1) * (35 + u * 55);
-    const r = (36 + (i % 3) * 18) * (0.5 + 0.8 * u) * (1 - 0.55 * t);
-    if (r > 4) p.ell(x, y, r, r * 0.9, `rgba(235,232,226,${(1 - t * 0.85).toFixed(2)})`, 6 * (1 - t));
-  }
-};
+}
 
-/** Dramatic cartoon explosion + rising charcoal mushroom smoke cloud on 600x600 canvas; t in 0..1 */
-export const fxExplosion = (p: Pen, t: number) => {
-  const cx = 300, cy = 420;
-  // Dark rising smoke stem & top puffs
-  for (let i = 0; i < 9; i++) {
-    const a = rad(i * 40);
-    const rise = t * 220;
-    const spread = (40 + 140 * Math.sqrt(t)) * (0.7 + 0.3 * (i % 2));
-    const r = (55 + (i % 3) * 20) * (1 - 0.35 * t);
-    p.ell(cx + spread * Math.cos(a), cy - rise + spread * 0.55 * Math.sin(a), r, r * 0.88, "#3e373a", 8);
-  }
-  // Bright fireball core early in blast
-  if (t < 0.65) {
-    const k = 1 - t / 0.65;
-    for (let i = 0; i < 7; i++) {
-      const a = rad(i * 51 + 15);
-      const d = 55 * (1 - k * 0.4);
-      p.ell(cx + d * Math.cos(a), cy - t * 90 + d * 0.6 * Math.sin(a), 78 * k, 72 * k, i % 2 ? "#ff6820" : "#ffc436", 6);
-    }
-    p.ell(cx, cy - t * 80, 62 * k, 56 * k, "#fff6c4", 0);
-  }
-};
+/** Animated flickering stylized torch / fire flame (300x400 design canvas) */
+export function fxFire(g: CanvasRenderingContext2D, t: number) {
+  const s = Math.sin(t * 14);
+  const s2 = Math.cos(t * 21);
+  const outer: [number, number][] = [
+    [150, 360], [82, 318], [58, 228], [100 + s * 14, 138],
+    [148 + s2 * 18, 36], [198 + s * 12, 134], [242, 224], [218, 318],
+  ];
+  drawPoly(g, outer, "#e84426", VFX_INK, 10);
+  const mid: [number, number][] = [
+    [150, 344], [104, 308], [94, 238], [148 - s * 10, 104],
+    [206, 238], [196, 308],
+  ];
+  drawPoly(g, mid, "#f7a228", VFX_INK, 6);
+  const core: [number, number][] = [
+    [150, 332], [122, 294], [150 + s2 * 7, 188], [178, 294],
+  ];
+  drawPoly(g, core, "#fff49c", VFX_INK, 0);
+}
 
-/** Flying wooden splinters on impact (500x500 canvas; t in 0..1) */
-export const fxSplinters = (p: Pen, t: number) => {
-  const cx = 250, cy = 250;
+/** Starburst muzzle flash / impact burst (progress 0..1 on 400x400 canvas) */
+export function fxMuzzleFlash(g: CanvasRenderingContext2D, progress: number) {
+  if (progress <= 0 || progress >= 1) return;
+  const sc = progress < 0.25 ? progress / 0.25 : 1 - (progress - 0.25) / 0.75;
+  const cx = 200, cy = 200;
+  const pts: [number, number][] = [];
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const r = (i % 2 === 0 ? 175 : 68) * sc;
+    pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+  }
+  drawPoly(g, pts, "#ffdf48", VFX_INK, 9);
+  g.beginPath();
+  g.arc(cx, cy, 46 * sc, 0, Math.PI * 2);
+  g.fillStyle = "#ffffff";
+  g.fill();
+}
+
+/** Layered cartoon billow explosion (progress 0..1 on 400x400 canvas) */
+export function fxExplosion(g: CanvasRenderingContext2D, progress: number) {
+  if (progress <= 0 || progress >= 1) return;
+  const cx = 200, cy = 200;
+  const grow = Math.min(1, progress * 2.5);
+  const fade = Math.max(0, 1 - Math.max(0, (progress - 0.55) / 0.45));
+  const R = 148 * grow;
+  g.save();
+  g.globalAlpha = fade;
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + progress * 0.4;
+    const px = cx + Math.cos(a) * R * 0.64;
+    const py = cy + Math.sin(a) * R * 0.64;
+    const rad = (52 + (i % 3) * 14) * grow;
+    g.beginPath();
+    g.arc(px, py, rad, 0, Math.PI * 2);
+    g.fillStyle = progress < 0.4 ? "#f28e2c" : "#6c6474";
+    g.fill();
+    g.lineWidth = 8;
+    g.strokeStyle = VFX_INK;
+    g.stroke();
+  }
+  if (progress < 0.55) {
+    g.beginPath();
+    g.arc(cx, cy, 66 * grow * (1 - progress), 0, Math.PI * 2);
+    g.fillStyle = "#fff4a0";
+    g.fill();
+  }
+  g.restore();
+}
+
+/** Flying splinter / debris shards burst (progress 0..1 on 400x400 canvas) */
+export function fxSplinters(g: CanvasRenderingContext2D, progress: number, color = "#b87c44") {
+  if (progress <= 0 || progress >= 1) return;
+  const cx = 200, cy = 200;
   for (let i = 0; i < 10; i++) {
-    const a = rad(i * 36 + 12);
-    const d = 30 + 195 * t;
-    const x = cx + d * Math.cos(a);
-    const y = cy + d * Math.sin(a) + 140 * t * t;
-    const len = (24 + (i % 3) * 14) * (1 - 0.3 * t);
-    const ca = Math.cos(a + t * 5), sa = Math.sin(a + t * 5);
-    p.poly([
-      [x - ca * len, y - sa * len],
-      [x + ca * len, y + sa * len],
-      [x + ca * len - sa * 8, y + sa * len + ca * 8],
-    ], i % 2 ? "#c98b48" : "#8a542a", 5);
+    const a = (i / 10) * Math.PI * 2 + 0.3;
+    const d = progress * (135 + (i % 3) * 35);
+    const px = cx + Math.cos(a) * d;
+    const py = cy + Math.sin(a) * d + progress * progress * 75;
+    const len = 24 + (i % 4) * 8;
+    const rot = a + progress * 4 * (i % 2 ? 1 : -1);
+    const dx = Math.cos(rot) * len, dy = Math.sin(rot) * len;
+    const nx = -Math.sin(rot) * 6, ny = Math.cos(rot) * 6;
+    drawPoly(
+      g,
+      [[px - dx + nx, py - dy + ny], [px + dx, py + dy], [px - dx - nx, py - dy - ny]],
+      color,
+      VFX_INK,
+      5
+    );
   }
-};
+}
 
-/** Comic shock exclamation "!" or "?" badge on 240x240 canvas */
-export const fxExclaim = (p: Pen, kind: "!" | "?" = "!", col = "#ffdd33") => {
-  if (kind === "!") {
-    p.poly([[96, 30], [144, 30], [132, 146], [108, 146]], col, 10);
-    p.ell(120, 190, 22, 22, col, 10);
-  } else {
-    p.arc(120, 82, 42, 42, 180, 390, 26, INK);
-    p.arc(120, 82, 42, 42, 180, 390, 16, col);
-    p.ell(120, 185, 20, 20, col, 10);
-  }
-};
+/** Bold comic reaction badge ("!", "?", "!!") on 240x240 canvas */
+export function fxExclaim(g: CanvasRenderingContext2D, symbol: "!" | "?" | "!!" = "!", color = "#ffdf38") {
+  g.save();
+  g.font = "900 156px 'Arial Black', Impact, sans-serif";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.lineWidth = 22;
+  g.strokeStyle = VFX_INK;
+  g.lineJoin = "round";
+  g.strokeText(symbol, 120, 128);
+  g.fillStyle = color;
+  g.fillText(symbol, 120, 128);
+  g.restore();
+}
 
-/** Radial comic speed lines around frame edges on 540x960 canvas; t = frame */
-export const fxSpeedLines = (p: Pen, t: number) => {
-  const cx = 270, cy = 480;
-  for (let i = 0; i < 24; i++) {
-    const a = rad(i * 15 + (t % 3) * 4);
-    const r0 = 260 + ((i * 37 + t * 13) % 90);
-    const r1 = 620;
-    p.stroke([[cx + r0 * Math.cos(a), cy + r0 * Math.sin(a)], [cx + r1 * Math.cos(a), cy + r1 * Math.sin(a)]], 4, "rgba(255,255,255,0.72)");
+/** Radial comic speedlines for snap-zooms & shock reveals (512x512 canvas) */
+export function fxSpeedLines(g: CanvasRenderingContext2D, alpha = 0.65) {
+  const cx = 256, cy = 256;
+  g.save();
+  g.globalAlpha = alpha;
+  for (let i = 0; i < 28; i++) {
+    const a = (i / 28) * Math.PI * 2;
+    const r0 = 152 + (i % 3) * 20;
+    const r1 = 365;
+    const w = 0.018 + (i % 2) * 0.01;
+    drawPoly(
+      g,
+      [
+        [cx + Math.cos(a) * r0, cy + Math.sin(a) * r0],
+        [cx + Math.cos(a - w) * r1, cy + Math.sin(a - w) * r1],
+        [cx + Math.cos(a + w) * r1, cy + Math.sin(a + w) * r1],
+      ],
+      "#ffffff",
+      VFX_INK,
+      0
+    );
   }
-};
+  g.restore();
+}

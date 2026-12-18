@@ -383,3 +383,93 @@ export function propBookshelf(): CodedProp {
   g.add(b.done());
   return finishProp(g, { top: [0, 2.2, 0] }, () => {});
 }
+
+/** 18. Parisian / European Editorial Café Table + Espresso Cup (Street & Café Scene Prop!) */
+export function propCafeTable(): CodedProp {
+  const g = new THREE.Group();
+  const marble = paintedStone({ base: "#f4efe4", blocks: false, seed: 141 });
+  const iron = paintedMetal(SWATCH.ironBlue, { rough: 0.35, metal: 0.35 });
+  const brass = paintedMetal(SWATCH.brassGold, { rough: 0.25, metal: 0.5 });
+  const cup = flatPaint("#ffffff", 0.35);
+  const b = new SmoothBuilder();
+  b.cyl(0.28, 0.06, iron, 0, 0.03, 0, [0, 0, 0], 18);
+  b.cyl(0.055, 0.72, iron, 0, 0.39, 0, [0, 0, 0], 14);
+  b.cyl(0.48, 0.05, marble, 0, 0.76, 0, [0, 0, 0], 24);
+  b.torus(0.48, 0.016, brass, 0, 0.76, 0, [Math.PI / 2, 0, 0]);
+  // Espresso saucer & cup on tabletop
+  b.cyl(0.09, 0.015, cup, 0.14, 0.79, 0.08, [0, 0, 0], 16);
+  b.cyl(0.05, 0.08, cup, 0.14, 0.835, 0.08, [0, 0, 0], 14, 0.04);
+  g.add(b.done());
+  return finishProp(g, { top: [0, 0.785, 0], cup: [0.14, 0.84, 0.08] }, () => {});
+}
+
+/** 19. Swinging Wrought-Iron Tavern / Shop Sign (Sways continuously in the wind!) */
+export function propTavernSign(o: { boardColor?: string } = {}): CodedProp {
+  const root = new THREE.Group();
+  const pivot = new THREE.Group();
+  pivot.position.set(0.68, 0, 0);
+  root.add(pivot);
+
+  const iron = paintedMetal(SWATCH.ironBlue, { rough: 0.38, metal: 0.32 });
+  const wood = paintedWood({ base: o.boardColor ?? SWATCH.woodCrimson, width: 0.16, seed: 151 });
+  const brass = paintedMetal(SWATCH.brassGold, { rough: 0.28, metal: 0.45 });
+
+  const bracket = new SmoothBuilder();
+  bracket.box(1.18, 0.07, 0.07, iron, 0.58, 0.04, 0, 0.02);
+  bracket.box(0.09, 0.42, 0.09, iron, 0.04, -0.12, 0, 0.02);
+  root.add(bracket.done());
+
+  const board = new SmoothBuilder();
+  for (const sx of [-0.28, 0.28]) board.cyl(0.014, 0.24, iron, sx, -0.12, 0, [0, 0, 0], 8);
+  board.box(0.88, 0.56, 0.07, wood, 0, -0.48, 0, 0.025);
+  board.box(0.92, 0.05, 0.09, brass, 0, -0.20, 0, 0.015);
+  board.box(0.92, 0.05, 0.09, brass, 0, -0.76, 0, 0.015);
+  pivot.add(board.done());
+
+  return finishProp(root, { wallMount: [0, 0, 0] }, (t) => {
+    pivot.rotation.x = Math.sin(t * 1.9) * 0.14;
+  });
+}
+
+/** 20. Carved Stone Plaza Fountain with Animated Rising Water Jet! */
+export function propFountain(): CodedProp {
+  const g = new THREE.Group();
+  const stone = paintedStone({ base: SWATCH.stoneWarm, blocks: false, seed: 161 });
+  const water = flatPaint("#3ec6e0", 0.25);
+  const b = new SmoothBuilder();
+  b.cyl(1.45, 0.48, stone, 0, 0.24, 0, [0, 0, 0], 24);
+  b.torus(1.42, 0.09, stone, 0, 0.48, 0, [Math.PI / 2, 0, 0]);
+  b.cyl(1.34, 0.12, water, 0, 0.42, 0, [0, 0, 0], 24);
+  b.cyl(0.28, 1.35, stone, 0, 0.85, 0, [0, 0, 0], 18, 0.18);
+  b.cyl(0.68, 0.16, stone, 0, 1.50, 0, [0, 0, 0], 20, 0.42);
+  g.add(b.done());
+
+  const jet = new THREE.Mesh(
+    new THREE.ConeGeometry(0.18, 0.65, 14),
+    new THREE.MeshBasicMaterial({ color: "#b6f2ff", transparent: true, opacity: 0.78 })
+  );
+  jet.position.set(0, 1.88, 0);
+  jet.userData.noInk = true;
+  g.add(jet);
+
+  return finishProp(g, { rim: [1.42, 0.56, 0] }, (t) => {
+    jet.scale.y = 0.88 + 0.16 * Math.sin(t * 9.5);
+    jet.scale.x = jet.scale.z = 0.92 + 0.08 * Math.cos(t * 7.2);
+  });
+}
+
+/** 21. Reusable 2.5D Architecture Cutaway Frame (Cross-section box for physics/mechanism explainers!) */
+export function propCutawayBox(o: { width?: number; height?: number; depth?: number; outer?: string; inner?: string } = {}): CodedProp {
+  const w = o.width ?? 3.8, h = o.height ?? 4.8, d = o.depth ?? 1.6;
+  const g = new THREE.Group();
+  const outMat = paintedWood({ base: o.outer ?? SWATCH.woodOak, width: 0.2, seed: 171 });
+  const inMat = paintedWood({ base: o.inner ?? SWATCH.woodHoney, width: 0.2, seed: 172 });
+  const b = new SmoothBuilder();
+  b.box(w, 0.22, d, outMat, 0, 0.11, 0, 0.03);
+  b.box(w, 0.22, d, outMat, 0, h - 0.11, 0, 0.03);
+  b.box(0.22, h, d, outMat, -w * 0.5 + 0.11, h * 0.5, 0, 0.03);
+  b.box(0.22, h, d, outMat, w * 0.5 - 0.11, h * 0.5, 0, 0.03);
+  b.box(w - 0.36, h - 0.36, 0.16, inMat, 0, h * 0.5, -d * 0.5 + 0.08, 0.02);
+  g.add(b.done());
+  return finishProp(g, { floor: [0, 0.22, 0], roof: [0, h, 0] }, () => {});
+}
