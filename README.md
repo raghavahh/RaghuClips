@@ -1,52 +1,51 @@
-# RaghuClips v2.0 — Unified Editorial Graphic-Novel 2.5D Shorts Engine
+# RaghuClips — Pure Three.js 3-Layer Node-Connected 2.5D+3D Shorts Skill & Engine
 
-A complete, self-contained **Three.js + Remotion + Python DSP** engine for generating cinema-grade **2K (`1440x2560` @ `30 fps`)** vertical animated story Shorts in an **original, non-low-poly, unsaturated visual style** (**Editorial Graphic-Novel 2D Heroes in Painted Smooth 3D Worlds** — NOT Tall-Tale stick figures!).
-
-| Editorial Day Deck (`GraphicHero` + GLSL Sea) | Royal Amber Hall (`CodedProps` + Ashlar Stone) | Storm Lantern (`splineFly` Flying Cam) |
-| :---: | :---: | :---: |
-| ![Editorial Day Deck](engine/docs/showcase_day.jpg) | ![Royal Amber Hall](engine/docs/showcase_hall.jpg) | ![Storm Lantern Flying Cam](engine/docs/showcase_storm.jpg) |
+A complete, self-contained **single-folder AI Skill & Three.js + Remotion + Python DSP Engine** ([`RaghuClips/`](./RaghuClips)) for generating cinema-grade **2K (`1440x2560` @ `30 fps`)** vertical animated story Shorts in an **original, non-low-poly, non-Tall-Tale signature style**: **"Editorial Graphic-Novel 2.5D Cinema."**
 
 ---
 
-## What Makes `RaghuClips v2.0` Different
+## 5-Try Visual Evolution (Pure Three.js Connected Nodes -> Peak Signature Polish)
 
-- **Original `GraphicHero` 2D Character System (`engine/core/graphicHero.ts`):** Sculpted angular-warm heads with tapered jawlines, ears, bridge-of-nose shadow planes, layered hairstyles with specular shine ribbons, colored-iris graphic eyes + catchlights, tailored lapel coats/capes/belts, tapered sleeved arms with articulated hands, heeled boots, hard cel shadows, luminous colored rim-light, and true `VOICE_RMS` lip-sync.
-- **Smooth Hand-Painted 3D Worlds — Zero Low-Poly (`engine/core/painted.ts`, `builder.ts`, `props.ts`):** 1024px procedural triplanar `paintedWood` (planks, nails, knots, bump), `paintedStone`, `paintedTile`, `paintedPlaster`, brushed `paintedMetal`, `RoundedBoxGeometry` beveled architecture, and a strict **Coded Prop Factory** (`propBarrel`, `propLantern`, `propCannonCarriage`, `propShipWheel`, `propEditorialTree`, `propColumn`, `propCrate`) with named contact anchors and `animate(t, f)` hooks.
-- **Crisp Smooth-Normal Ink Outlines (`engine/core/inkHull.ts`):** Mood-synced colored inverted-hull outlines (`#1a1326`) with averaged vertex normals so corners never split open.
-- **Living Ocean, Backlit Cloth & Swaying Ropes (`engine/core/sea.ts`, `cloth.ts`, `rope.ts`):** GLSL animated painted ocean with buoyancy (`sea.height`) and hull wakes, wind-billowing backlit cloth (100% procedural, zero external downloads), and single-draw-call catenary ropes & ratlines.
-- **Flying Cinema Camera Choreography (`engine/core/camera.ts`):** Catmull-Rom 3D flying splines (`splineFly`) + 22–32 shot comedy/drama primitives (`snapZoom`, `whipReveal`, `dollyMove`, `orbitArc`, `beatHold`, `applyKicks`, `addRumble`).
-- **Mathematical Checkers & Broadcast Audio (`engine/checkers/`, `engine/audio/`):** Pre-render `camera_check.ts` + `contacts.ts` (zero floating hands/feet), post-render `flaw_scan.py` + `short_qa.py`, and physical-modeled orchestral/Foley DSP targeting `-14.1 LUFS`.
+Every visual upgrade was rendered, inspected visually, critiqued, and iterated across **5 dedicated tries**:
+
+| Try 1 — X-Ray Connected Nodes | Try 2 — Sculpted Head & Hats | Try 3 — Seamless Coat & Multi-Cast | Try 4 — 3-Point Lighting & Checkers PASS | Try 5 — Final Peak Signature Style |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Try 1 X-Ray](RaghuClips/docs/try1_xray.jpg) | ![Try 2](RaghuClips/docs/try2.jpg) | ![Try 3](RaghuClips/docs/try3.jpg) | ![Try 4](RaghuClips/docs/try4_35.jpg) | ![Try 5](RaghuClips/docs/try5_35.jpg) |
+
+- **Try 1:** Built the pure Three.js connected `SkeletonNodes` hierarchy (`pelvis -> spine -> chest -> neck -> head`, `shoulder -> elbow -> wrist -> hand`, `hip -> knee -> ankle -> foot`) with analytic 2-bone IK + X-Ray visualizer.
+- **Try 2:** Fixed hair cap geometry, introduced sculpted lathe heads, seamless double-breasted coats, winged collars, and curved feathered Admiral Tricorne.
+- **Try 3:** Upgraded to 28-point Catmull-Rom silky spline heads, seamless tailored lathe coat silhouettes, 17 coded animated props, node-attached hand props (`propSpyglass`, `propBlueprintScroll`, `propRoyalScepter`), and multi-character cast staging.
+- **Try 4:** Added 3-point painterly cinema lighting (Key + Cool Fill + Warm Rim + Hemisphere — zero harsh black shadows), volumetric diagonal god-rays, floating dust motes, flying `splineFly()` camera, and proved **`OVERALL CHECKER RESULT: PASS`** via `camera_check.ts` & `contacts.ts`.
+- **Try 5:** Refined royal hairline & cheek warmth, scepter alignment, open turquoise ocean horizon framing, and packaged the complete drop-in [`RaghuClips/`](./RaghuClips) skill folder + `SKILL.md` + `STORY_BANK.md`.
 
 ---
 
-## Repository Layout
+## Single Drop-In Skill Folder (`RaghuClips/`)
+
+Drop [`RaghuClips/`](./RaghuClips) directly into your skills folder (`.claude/skills/RaghuClips/` or workspace root) — everything is self-contained inside one folder:
 
 ```text
 RaghuClips/
-├── README.md                     # Overview & quick-start guide (this file)
-├── STYLE_BIBLE_V2.md             # Strict v2.0 Signature Style, Coded Props, Color & Animation Bible
-├── CAMERA_AND_SET_BIBLE.md       # Exhaustive camera moves, stops, close-ups & 4-plane setcraft rules
-├── PROJECT_STRUCTURE.md          # Global workspace folder rules & approval gate
-├── REFERENCE.md                  # Master A-Z technical & storytelling reference
-├── .gitignore                    # Excludes VIDEOS RENDER/, private study libs & raw media renders
-└── engine/                       # Unified, self-contained global Shorts engine
-    ├── README.md                 # Engine module map & workflow
-    ├── NOTICE.md                 # MIT attribution & upstream credits
-    ├── core/                     # graphicHero, props, painted, builder, inkHull, palette, camera, setcraft, sea, cloth, rope, Captions, vfx...
-    ├── checkers/                 # camera_check.ts, contacts.ts, flaw_scan.py, hit_scan.py
-    ├── audio/                    # prep_voice.py, extract_rms.py, instruments.py, sfx_gen.py, dsp.py
-    ├── scripts/                  # render_frames.mjs (2K), short_qa.py, sbs_sheet.py
-    ├── showcase/                 # Runnable v2.0 Signature Style 3-mood showcase scene
-    └── starter/                  # Episode-agnostic package.json, tsconfig.json, stills.mjs
+├── SKILL.md                   # Complete step-by-step AI production skill
+├── NOTICE.md & LICENSE-mr-omi # MIT attribution
+├── docs/                      # Verified 5-Try evolution stills
+└── engine/
+    ├── rig/                   # 3-Layer Pure Three.js Node Rig (skeletonNodes, outerLayers, faceRig, characterRig, castLibrary)
+    ├── world/                 # Smooth painted 3D world, 17 coded props, inkHull, GLSL Sea, Cloth, Ropes, splineFly camera, Captions
+    ├── stories/               # STORY_BANK.md + typed storyRegistry.ts (5 viral-ready blueprints + 8 named cast)
+    ├── audio/                 # prep_voice.py, extract_rms.py, physical instruments, SFX & -14.1 LUFS DSP masterer
+    ├── checkers/              # camera_check.ts, contacts.ts, flaw_scan.py, hit_scan.py
+    ├── scripts/               # 2K render_frames.mjs, short_qa.py, sbs_sheet.py
+    ├── showcase/              # Runnable 3-layer node rig + coded prop + flying cam showcase + runChecks.ts
+    └── starter/               # Episode-agnostic package.json, tsconfig.json, stills.mjs
 ```
 
 ---
 
-## Quick Start
+## Global Specs & Guides
+- [`RaghuClips/SKILL.md`](./RaghuClips/SKILL.md) — Drop-in AI agent skill manual
+- [`STYLE_BIBLE_V2.md`](./STYLE_BIBLE_V2.md) — Strict Signature Style, Coded Props, Outline & Color Bible
+- [`CAMERA_AND_SET_BIBLE.md`](./CAMERA_AND_SET_BIBLE.md) — Exhaustive Flying Camera, Moves, Stops, Close-Ups & 4-Plane Setcraft Bible
+- [`PROJECT_STRUCTURE.md`](./PROJECT_STRUCTURE.md) — Workspace directory & approval gate rules
 
-1. Read [`STYLE_BIBLE_V2.md`](./STYLE_BIBLE_V2.md) and [`CAMERA_AND_SET_BIBLE.md`](./CAMERA_AND_SET_BIBLE.md).
-2. Requirements: **Node.js 20+**, **Python 3.11+** (`numpy`, `scipy`, `pillow`, `faster-whisper`, `edge-tts`), and **`ffmpeg`** in `PATH`.
-3. Create a new episode in `VIDEOS RENDER/VIDEOS RAW/<STORY_NAME>/`, copy `engine/starter/*` and `engine/core/*`, author your original coded sets/props/heroes, verify with `checkers/` + stills, render 2K (`1440x2560`), and verify with `short_qa.py`.
-
-## Attribution & License
-Built for `RaghuClips` under MIT. Incorporates and refactors MIT-licensed shaders, checkers, and procedural craft techniques from **cartoon-shorts-kit** and **claude-animated-shorts** (full credits in [`engine/NOTICE.md`](./engine/NOTICE.md)).
+> **Repo Hygiene (`.gitignore`):** All local raw episode working folders (`VIDEOS RENDER/`), final video renders (`*.mp4`, `*.wav`, `*.mp3`), and private/upstream study repos (`RICKCLIPS/`, `claude-animated-shorts/`, `cartoon-shorts-kit/`) are strictly excluded from Git.
