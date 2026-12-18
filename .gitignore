@@ -1,6 +1,7 @@
-# Private reference study libraries & upstream cloned repo (NEVER commit or publish)
+# Private reference study libraries & upstream cloned repos (NEVER commit or publish)
 RICKCLIPS/
 claude-animated-shorts/
+cartoon-shorts-kit/
 
 # All local raw episode folders (VASA_WARSHIP, ODYSSEUS, etc.) & final rendered outputs
 VIDEOS RENDER/

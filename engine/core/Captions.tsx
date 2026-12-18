@@ -1,17 +1,16 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import rawWords from "./words.json";
 
 export type WordItem = { w: string; t: number; e: number };
-const DEFAULT_WORDS: WordItem[] = rawWords as WordItem[];
 
-// Active word-by-word pop caption overlay matching the viral short standard:
-// Bold white extra-heavy sans, thick crisp #0a0810 stroke + drop shadow, centered at 74% height
+// Active word-by-word pop caption overlay matching the RaghuClips v2.0 standard:
+// Bold white extra-heavy sans, thick crisp #1a1326 ink stroke + drop shadow, centered at 74% height
 // (lower-third safe zone so captions NEVER cover character faces), snappy 3-frame pop scale.
-export const ActiveCaptions: React.FC<{ words?: WordItem[]; top?: string; fontSize?: number }> = ({
-  words = DEFAULT_WORDS,
+export const ActiveCaptions: React.FC<{ words: WordItem[]; top?: string; fontSize?: number; strokeColor?: string }> = ({
+  words,
   top = "74%",
   fontSize = 80,
+  strokeColor = "#1a1326",
 }) => {
   const f = useCurrentFrame();
   const sec = f / 30;
@@ -56,7 +55,7 @@ export const ActiveCaptions: React.FC<{ words?: WordItem[]; top?: string; fontSi
           textAlign: "center",
           letterSpacing: "-0.5px",
           transform: `scale(${pop.toFixed(3)})`,
-          WebkitTextStroke: "14px #0a0810",
+          WebkitTextStroke: `14px ${strokeColor}`,
           paintOrder: "stroke fill",
           textShadow: "0 8px 18px rgba(0,0,0,0.55)",
         }}

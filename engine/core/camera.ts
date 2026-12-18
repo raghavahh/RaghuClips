@@ -169,3 +169,49 @@ export function addRumble(cur: CamPose, f: number, amp = 0.05, rollAmp = 0.65): 
     roll: cur.roll + Math.sin(f * 0.61) * rollAmp,
   };
 }
+
+/**
+ * Catmull-Rom 3D Flying Cinema Camera (`splineFly`):
+ * Swoops smoothly along an arbitrary array of 3D waypoints (`posPath`) while smoothly tracking
+ * a matching array of 3D look targets (`lookPath`), with automatic banking roll on curves!
+ * Use to fly through arches, dive over decks, weave through streets, and brake smoothly into a beatHold.
+ */
+function catmullRom3(pts: V3[], u: number): V3 {
+  const n = pts.length;
+  if (n === 0) return [0, 0, 0];
+  if (n === 1) return pts[0];
+  const t = clamp(u, 0, 1) * (n - 1);
+  const i = Math.min(n - 2, Math.floor(t));
+  const f = t - i;
+  const p0 = pts[Math.max(0, i - 1)];
+  const p1 = pts[i];
+  const p2 = pts[Math.min(n - 1, i + 1)];
+  const p3 = pts[Math.min(n - 1, i + 2)];
+  const f2 = f * f, f3 = f2 * f;
+  const eval1 = (a: number, b: number, c: number, d: number) =>
+    0.5 * (2 * b + (-a + c) * f + (2 * a - 5 * b + 4 * c - d) * f2 + (-a + 3 * b - 3 * c + d) * f3);
+  return [
+    eval1(p0[0], p1[0], p2[0], p3[0]),
+    eval1(p0[1], p1[1], p2[1], p3[1]),
+    eval1(p0[2], p1[2], p2[2], p3[2]),
+  ];
+}
+
+export function splineFly(
+  posPath: V3[],
+  lookPath: V3[],
+  df: number,
+  dur: number,
+  fovStart = 46,
+  fovEnd = 36,
+  bankDeg = 4.5
+): CamPose {
+  const u = easeSmoother(clamp(df / Math.max(1, dur)));
+  const pos = catmullRom3(posPath, u);
+  const look = catmullRom3(lookPath, u);
+  const fov = lerp(fovStart, fovEnd, u);
+  // Subtle cinematic banking roll proportional to lateral sweep, settling cleanly to 0 at arrival!
+  const roll = Math.sin(u * Math.PI) * bankDeg;
+  if (df > dur) return beatHold({ pos, look, fov, roll: 0 }, df - dur, 0.0008, 0.02);
+  return { pos, look, fov, roll };
+}

@@ -1,45 +1,52 @@
-# RaghuClips — 3D Ink-Border Animated Vertical Shorts Engine
+# RaghuClips v2.0 — Unified Editorial Graphic-Novel 2.5D Shorts Engine
 
-A complete, production-tested **Three.js + Remotion + Python DSP** engine for generating cinema-grade **2K (`1440x2560` @ `30 fps`)** vertical animated story Shorts with:
+A complete, self-contained **Three.js + Remotion + Python DSP** engine for generating cinema-grade **2K (`1440x2560` @ `30 fps`)** vertical animated story Shorts in an **original, non-low-poly, unsaturated visual style** (**Editorial Graphic-Novel 2D Heroes in Painted Smooth 3D Worlds** — NOT Tall-Tale stick figures!).
 
-- **Screen-Space Ink Outlines & Two-Tone Cel Shading** (`engine/core/ink.ts`, `shade.ts`, `grade.ts`, `lensblur.ts`)
-- **Cinema Camera Choreography Engine** (`engine/core/camera.ts` — `snapZoom`, `whipReveal`, `dollyMove`, `orbitArc`, `beatHold`, `applyKicks`, `addRumble`)
-- **4-Plane Setcraft & Atmosphere Library** (`engine/core/setcraft.ts` — volumetric god-rays, Gothic arched windows, heraldic banners, layered sea-stacks/islands, 3D curling storm waves, high-DPI readable blueprints/documents)
-- **Procedural 2D Hand-Inked Character Engine with Audio-RMS Lip-Sync** (`engine/core/toon.ts` — expressive faces, layered costumes, crowns/hats/props, sweatdrops, gestures)
-- **Active Word-by-Word Pop Captions** (`engine/core/Captions.tsx` synced to `words.json`)
-- **Physical-Modeled Orchestral + Foley Audio Mastering** (`engine/audio/{prep_voice,extract_rms,instruments,sfx_gen,dsp}.py` targeting `-14.1 LUFS` / `-1.2 dBTP`)
-- **Automated 2K Render & Frame-by-Frame QA Gate** (`engine/scripts/{render_frames.mjs,short_qa.py,sbs_sheet.py}`)
+| Editorial Day Deck (`GraphicHero` + GLSL Sea) | Royal Amber Hall (`CodedProps` + Ashlar Stone) | Storm Lantern (`splineFly` Flying Cam) |
+| :---: | :---: | :---: |
+| ![Editorial Day Deck](engine/docs/showcase_day.jpg) | ![Royal Amber Hall](engine/docs/showcase_hall.jpg) | ![Storm Lantern Flying Cam](engine/docs/showcase_storm.jpg) |
 
 ---
 
-## Repository Structure
+## What Makes `RaghuClips v2.0` Different
+
+- **Original `GraphicHero` 2D Character System (`engine/core/graphicHero.ts`):** Sculpted angular-warm heads with tapered jawlines, ears, bridge-of-nose shadow planes, layered hairstyles with specular shine ribbons, colored-iris graphic eyes + catchlights, tailored lapel coats/capes/belts, tapered sleeved arms with articulated hands, heeled boots, hard cel shadows, luminous colored rim-light, and true `VOICE_RMS` lip-sync.
+- **Smooth Hand-Painted 3D Worlds — Zero Low-Poly (`engine/core/painted.ts`, `builder.ts`, `props.ts`):** 1024px procedural triplanar `paintedWood` (planks, nails, knots, bump), `paintedStone`, `paintedTile`, `paintedPlaster`, brushed `paintedMetal`, `RoundedBoxGeometry` beveled architecture, and a strict **Coded Prop Factory** (`propBarrel`, `propLantern`, `propCannonCarriage`, `propShipWheel`, `propEditorialTree`, `propColumn`, `propCrate`) with named contact anchors and `animate(t, f)` hooks.
+- **Crisp Smooth-Normal Ink Outlines (`engine/core/inkHull.ts`):** Mood-synced colored inverted-hull outlines (`#1a1326`) with averaged vertex normals so corners never split open.
+- **Living Ocean, Backlit Cloth & Swaying Ropes (`engine/core/sea.ts`, `cloth.ts`, `rope.ts`):** GLSL animated painted ocean with buoyancy (`sea.height`) and hull wakes, wind-billowing backlit cloth (100% procedural, zero external downloads), and single-draw-call catenary ropes & ratlines.
+- **Flying Cinema Camera Choreography (`engine/core/camera.ts`):** Catmull-Rom 3D flying splines (`splineFly`) + 22–32 shot comedy/drama primitives (`snapZoom`, `whipReveal`, `dollyMove`, `orbitArc`, `beatHold`, `applyKicks`, `addRumble`).
+- **Mathematical Checkers & Broadcast Audio (`engine/checkers/`, `engine/audio/`):** Pre-render `camera_check.ts` + `contacts.ts` (zero floating hands/feet), post-render `flaw_scan.py` + `short_qa.py`, and physical-modeled orchestral/Foley DSP targeting `-14.1 LUFS`.
+
+---
+
+## Repository Layout
 
 ```text
 RaghuClips/
 ├── README.md                     # Overview & quick-start guide (this file)
-├── CAMERA_AND_SET_BIBLE.md       # Exhaustive camera choreography, 4-plane setcraft & directing spec
-├── PROJECT_STRUCTURE.md          # Global workspace folder rules & approval workflow
-├── REFERENCE.md                  # Master A-Z cinematic & technical reference for AI models
-├── .gitignore                    # Excludes private study libs, raw episode renders & final outputs
-├── engine/                       # Reusable, episode-agnostic Shorts engine (copy into each story)
-│   ├── README.md                 # Engine module documentation
-│   ├── core/                     # Camera, setcraft, lighting, ink, DOF, grade, toon, VFX, Captions
-│   ├── audio/                    # Voice prep, RMS lip-sync extractor, physical instruments, SFX, DSP
-│   └── scripts/                  # 2K Remotion frame renderer & automated frame/loudness QA
-└── claude-animated-shorts/       # Immutable Path A reference templates & skill specs
+├── STYLE_BIBLE_V2.md             # Strict v2.0 Signature Style, Coded Props, Color & Animation Bible
+├── CAMERA_AND_SET_BIBLE.md       # Exhaustive camera moves, stops, close-ups & 4-plane setcraft rules
+├── PROJECT_STRUCTURE.md          # Global workspace folder rules & approval gate
+├── REFERENCE.md                  # Master A-Z technical & storytelling reference
+├── .gitignore                    # Excludes VIDEOS RENDER/, private study libs & raw media renders
+└── engine/                       # Unified, self-contained global Shorts engine
+    ├── README.md                 # Engine module map & workflow
+    ├── NOTICE.md                 # MIT attribution & upstream credits
+    ├── core/                     # graphicHero, props, painted, builder, inkHull, palette, camera, setcraft, sea, cloth, rope, Captions, vfx...
+    ├── checkers/                 # camera_check.ts, contacts.ts, flaw_scan.py, hit_scan.py
+    ├── audio/                    # prep_voice.py, extract_rms.py, instruments.py, sfx_gen.py, dsp.py
+    ├── scripts/                  # render_frames.mjs (2K), short_qa.py, sbs_sheet.py
+    ├── showcase/                 # Runnable v2.0 Signature Style 3-mood showcase scene
+    └── starter/                  # Episode-agnostic package.json, tsconfig.json, stills.mjs
 ```
-
-> **Note:** Local episode working directories (`VIDEOS RENDER/VIDEOS RAW/`), final upload exports (`VIDEOS RENDER/OUTPUTS VIDEOS ONLY/`), and private reference study libraries (`RICKCLIPS/`) are intentionally excluded via `.gitignore`.
 
 ---
 
 ## Quick Start
 
-1. **Read the Directing & Technical Specs:**
-   - [`CAMERA_AND_SET_BIBLE.md`](./CAMERA_AND_SET_BIBLE.md) — Exact shot cadence (22–32 shots), camera moves (`snapZoom`, `whipReveal`, `dollyMove`, `orbitArc`, `beatHold`), 4-plane background depth, cutaways, and visual QA loop.
-   - [`PROJECT_STRUCTURE.md`](./PROJECT_STRUCTURE.md) — Folder layout and Path A -> Copy -> Path B workflow.
-   - [`engine/README.md`](./engine/README.md) — Module-by-module guide to spinning up a new episode.
-2. **Requirements:** Node.js 20+, Python 3.11+ (`numpy`, `scipy`, `pillow`, `faster-whisper`, `edge-tts`), and `ffmpeg` in `PATH`.
-3. **Create a New Episode:**
-   - Create `VIDEOS RENDER/VIDEOS RAW/<STORY_NAME>/` with `voice/`, `audio/`, `render/`, `out/`, and `final/`.
-   - Copy `engine/core/*` into `<STORY_NAME>/render/src/<slug>/` and build 100% original story worlds, camera plans, and audio mixes.
+1. Read [`STYLE_BIBLE_V2.md`](./STYLE_BIBLE_V2.md) and [`CAMERA_AND_SET_BIBLE.md`](./CAMERA_AND_SET_BIBLE.md).
+2. Requirements: **Node.js 20+**, **Python 3.11+** (`numpy`, `scipy`, `pillow`, `faster-whisper`, `edge-tts`), and **`ffmpeg`** in `PATH`.
+3. Create a new episode in `VIDEOS RENDER/VIDEOS RAW/<STORY_NAME>/`, copy `engine/starter/*` and `engine/core/*`, author your original coded sets/props/heroes, verify with `checkers/` + stills, render 2K (`1440x2560`), and verify with `short_qa.py`.
+
+## Attribution & License
+Built for `RaghuClips` under MIT. Incorporates and refactors MIT-licensed shaders, checkers, and procedural craft techniques from **cartoon-shorts-kit** and **claude-animated-shorts** (full credits in [`engine/NOTICE.md`](./engine/NOTICE.md)).
