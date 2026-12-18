@@ -1,0 +1,27 @@
+# Private reference study libraries & upstream cloned repo (NEVER commit or publish)
+RICKCLIPS/
+claude-animated-shorts/
+
+# All local raw episode folders (VASA_WARSHIP, ODYSSEUS, etc.) & final rendered outputs
+VIDEOS RENDER/
+
+# Any stray media renders or raw audio caches
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+
+# Node, Python, Remotion temp bundles & raw frame sequences
+**/node_modules/
+**/__pycache__/
+**/.tmp/
+**/out/frames/
+**/out/stills/
+**/out/qa/
+**/audio/_cache/
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+*.log
