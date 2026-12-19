@@ -72,7 +72,7 @@ export type CharacterStyle = {
 };
 
 /** Graphic-Novel Two-Tone Cel Material with Crisp Shadow Split + Luminous Rim Highlight! */
-export function makeCelMat(color: string, rimHex = "#ffe6a8", rimPower = 2.4, rimStrength = 0.36): THREE.MeshToonMaterial {
+export function makeCelMat(color: string, rimHex = "#ffe6a8", rimPower = 2.2, rimStrength = 0.52): THREE.MeshToonMaterial {
   const data = new Uint8Array([152, 152, 170, 255, 255, 255, 255, 255]);
   const grad = new THREE.DataTexture(data, 2, 1);
   grad.minFilter = THREE.NearestFilter;
@@ -219,12 +219,17 @@ export function attachOuterLayers(nodes: SkeletonNodes, d: RigDims, s: Character
     addMesh(nodes.pelvis, roundedBox(0.32 * wMul, 0.48, 0.04, 0.014), apM, [0, -0.04, 0.125]);
     addMesh(nodes.chest, roundedBox(0.20 * wMul, 0.22, 0.035, 0.012), apM, [0, -0.10, 0.128]);
   }
-  // Optional Sculpted Knight / Samurai / Sci-Fi Chest Armor Breastplate
+  // Optional Sculpted V-Tapered Knight / Samurai / Sci-Fi Chest Cuirass + Gold Crest + Layered Pauldrons!
   if (s.armorPlate) {
-    const armM = makeCelMat(s.armorPlate, "#ffffff", 1.9, 0.52);
-    addMesh(nodes.chest, roundedBox(0.38 * wMul, 0.34, 0.16, 0.045), armM, [0, -0.12, 0.06]);
+    const armM = makeCelMat(s.armorPlate, "#ffffff", 1.8, 0.58);
+    // Contoured upper breastplate + tapered waist fauld + raised collar gorget + central gold crest!
+    addMesh(nodes.chest, roundedBox(0.40 * wMul, 0.22, 0.17, 0.065), armM, [0, -0.07, 0.055]);
+    addMesh(nodes.chest, roundedBox(0.32 * wMul, 0.16, 0.15, 0.052), armM, [0, -0.22, 0.05]);
+    addMesh(nodes.chest, new THREE.TorusGeometry(0.125, 0.032, 10, 18), trimM, [0, 0.035, 0.01], [Math.PI * 0.48, 0, 0]);
+    addMesh(nodes.chest, new THREE.OctahedronGeometry(0.058, 0), trimM, [0, -0.10, 0.155], [0, 0, 0], [0.85, 1.25, 0.45]);
     for (const side of [-1, 1]) {
-      addMesh(nodes.chest, new THREE.SphereGeometry(0.095, 16, 12), armM, [side * (d.shoulderW + 0.02), 0.02, 0], [0, 0, side * -0.25], [1.2, 0.85, 1.05]);
+      addMesh(nodes.chest, new THREE.SphereGeometry(0.098, 16, 12), armM, [side * (d.shoulderW + 0.015), 0.02, 0], [0, 0, side * -0.22], [1.22, 0.82, 1.05]);
+      addMesh(nodes.chest, new THREE.TorusGeometry(0.078, 0.016, 8, 16), trimM, [side * (d.shoulderW + 0.015), -0.01, 0], [Math.PI * 0.46, side * 0.22, 0]);
     }
   }
 
@@ -300,9 +305,11 @@ export function attachOuterLayers(nodes: SkeletonNodes, d: RigDims, s: Character
       addMesh(nodes.hairMount, new THREE.SphereGeometry(0.09, 16, 12), hairM, [0, 0.06, -0.24], [0.35, 0, 0], [0.85, 1.75, 0.85]);
       addMesh(nodes.hairMount, new THREE.TorusGeometry(0.045, 0.015, 8, 16), trimM, [0, 0.14, -0.20], [Math.PI * 0.4, 0, 0]);
     } else if (s.hair === "bun") {
-      addMesh(nodes.hairMount, new THREE.SphereGeometry(d.headR * 1.06, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.48), hairM, [0, 0.035, -0.02], [-0.30, 0, 0], [1.0, 1.02, 0.9]);
-      addMesh(nodes.hairMount, new THREE.SphereGeometry(0.095, 16, 12), hairM, [0, d.headR * 1.02, -0.12]);
-      addMesh(nodes.hairMount, new THREE.SphereGeometry(0.09, 16, 12), hairM, [-0.07, d.headR * 0.72, 0.09], [0, 0, 0.24], [1.3, 0.52, 0.8]);
+      // Smooth sculpted royal crown + chic sweeping side-part bangs + high sculpted back chignon bun!
+      addMesh(nodes.hairMount, new THREE.SphereGeometry(d.headR * 1.08, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.48), hairM, [0, 0.042, -0.025], [-0.36, 0, 0], [1.02, 1.03, 0.90]);
+      addMesh(nodes.hairMount, new THREE.SphereGeometry(0.10, 16, 12), hairM, [0, d.headR * 0.96, -0.15]);
+      addMesh(nodes.hairMount, new THREE.SphereGeometry(0.11, 18, 14), hairM, [-0.08, d.headR * 0.76, 0.088], [0, 0, 0.28], [1.32, 0.52, 0.85]);
+      addMesh(nodes.hairMount, new THREE.SphereGeometry(0.095, 18, 14), hairM, [0.09, d.headR * 0.72, 0.085], [0, 0, -0.32], [1.20, 0.50, 0.82]);
     } else if (s.hair === "braids") {
       addMesh(nodes.hairMount, new THREE.SphereGeometry(d.headR * 1.06, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.48), hairM, [0, 0.035, -0.02], [-0.30, 0, 0], [1.0, 1.02, 0.9]);
       for (const side of [-1, 1]) {

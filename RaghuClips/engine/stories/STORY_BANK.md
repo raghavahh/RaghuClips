@@ -1,21 +1,33 @@
-# RaghuClips — Original Viral Story Bank & Cast Pairings
+# RaghuClips — 25 Complete Viral Sarcastic Story Blueprints (`STORY_BANK.md`)
 
-Every story below is engineered for **55–75 second** vertical Shorts using our **3-Layer Node-Connected `CAST_ROSTER`** and **17 Coded Animated Props** (`engine/world/props.ts`).
+All **25 complete, production-ready viral stories** live in [`storyBank25.ts`](./storyBank25.ts) — every single one includes a **full 115–150 word spoken sarcastic narration script**, exact verified `locationId` (from 20 movie sets), verified `leadCast`/`sideCast` IDs (from 200 precoded cast), verified `props` IDs (from 500 precoded props), upload-ready `<= 100`-char filename with `#hashtags`, and an **8-beat Hollywood Camera Director shot plan**!
 
-| # | Slug | Title | Lead Cast | Side Cast | Core Visual Set & Props |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `VASA_WARSHIP` | The Warship Sunk by a Mild Breeze (1628) | King Gustav, Captain Henrik, Master Nils | Judge Otto, Harbor Citizens | Galleon Deck, GLSL Sea, 3D Hull Cutaway, Supermarket Cereal Aisle, Royal Courtroom |
-| 2 | `LONDON_BEER_FLOOD` | The Night a 15-Foot Wave of Beer Flooded London (1814) | Narrator Leo, Master Nils, Judge Otto | Detective Mira, Citizens | Vat Brewery Interior, Victorian Cobblestone Street, Street Lamps, Market Stalls, Courtroom |
-| 3 | `PAPAL_TRIAL_897` | The Court That Put a Skeleton on Trial (897) | King Gustav, Judge Otto, Detective Mira | Narrator Leo, Citizens | Vaulted Amber Courtroom, Fluted Columns, Swinging Lanterns, Bookshelves, Royal Throne |
-| 4 | `FAKE_PARIS_1918` | When France Built a Fake Paris Out of Wood (1918) | Inventor Priya, Master Nils, Narrator Leo | Detective Mira, Citizens | Noir Midnight Decoy City, Glowing Street Lamps, Blueprint Easel, Wooden Decoy Props |
-| 5 | `BOSTON_MOLASSES_WAVE` | Why a 35-MPH Wave of Syrup Outran Horses (1919) | Detective Mira, Inventor Priya, Judge Otto | Captain Henrik, Citizens | Harbor Waterfront, Market Stalls, Wooden Benches, Rising Syrup Wave Wall, Courtroom |
+| # | ID | Genre | Viral Title | Movie Location | Lead Cast |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| 1 | `vasa_breeze_1628` | Nautical | The Warship Sunk by a Mild Breeze | `royalGalleonDeck` | `king_gustav`, `captain_henrik`, `shipwright_nils` |
+| 2 | `cadaver_synod_897` | Historical | The Court That Put a Skeleton on Trial | `royalThroneHall` | `cardinal_verona`, `judge_otto`, `jester_pip` |
+| 3 | `window_japan_gambling` | Urban | The Tiny Window That Broke Japan's Gambling Law | `japaneseArcadeStreet` | `narrator_leo`, `detective_mira`, `cashier_kevin` |
+| 4 | `prisoner_tunnel_bank` | Noir | The Burglar Who Tunneled Straight Into a Bank | `bankVaultHeist` | `safecracker_felix`, `detective_mira`, `banker_sterling` |
+| 5 | `samurai_flying_thunder` | Ancient | Why Samurai Feared The Flying Thunder | `samuraiTempleCourtyard` | `samurai_kenji`, `shogun_takeda`, `oracle_pythia` |
+| 6 | `astronauts_flush_space` | Science | Why Astronauts Can't Flush in Space | `orbitalSpaceStation` | `astro_neil`, `cyber_aria`, `inventor_priya` |
+| 7 | `pink_prison_cell_experiment` | Science | The Bubblegum-Pink Prison Cell Experiment | `victorianLab` | `inventor_priya`, `warden_knox`, `prisoner_danny` |
+| 8 | `why_perfect_railroads_fail` | Western | Why Perfectly Straight Railroads Don't Work | `clockworkTrainStation` | `conductor_elias`, `baron_vanderbilt`, `inventor_priya` |
+| 9 | `how_mine_salting_worked` | Western | How Outlaws Shot Gold Into Worthless Rocks | `mineShaftTunnel` | `miner_gus`, `banker_pike`, `sheriff_wyatt` |
+| 10 | `one_cart_stopped_army` | Ancient | How One Stubborn Cart Stopped an Entire Army | `ancientRomanForum` | `centurion_titus`, `senator_marcus`, `merchant_babylon` |
+| 11 | `burglar_moved_furniture` | Urban | The Burglar Who Only Moved Furniture by Two Inches | `europeanCafePlaza` | `detective_mira`, `phantom_lupin`, `landlord_morris` |
+| 12 | `ancient_jar_warned_empire` | Ancient | The Ancient Bronze Jar That Predicted Earthquakes | `royalThroneHall` | `inventor_priya`, `empress_wu`, `duke_alaric` |
+| 13 | `levels_pirate_cannonballs` | Nautical | The Insane Levels of Pirate Cannonballs | `tropicalPirateCove` | `pirate_blackbeard`, `corsair_anne`, `gunner_finn` |
+| 14 | `knight_ultimate_loophole` | Historical | This Knight Found the Ultimate Tournament Loophole | `medievalCastleCourtyard` | `sir_galahad`, `king_arthur`, `herald_bram` |
+| 15 | `cashiers_winning_lottery` | Everyday | Why Store Cashiers Kept Winning The Lottery | `europeanCafePlaza` | `cashier_kevin`, `detective_mira`, `judge_otto` |
+| 16 | `sailors_carried_storm_oil` | Nautical | Why Old Sailors Poured Oil Into Raging Storms | `royalGalleonDeck` | `captain_henrik`, `navigator_vasco`, `inventor_priya` |
+| 17 | `grave_bell_real_meaning` | Historical | What The 1800s Grave Bell Really Meant | `noirCityAlley` | `narrator_leo`, `watchman_eddie`, `dr_einstein` |
+| 18 | `unstoppable_spear_unbreakable_shield` | Fantasy | The Merchant Who Sold an Unstoppable Spear and Shield | `volcanoForge` | `blacksmith_gordon`, `philosopher_socrates`, `citizen_harbor` |
+| 19 | `scientist_insane_time_test` | Science | The Scientist Who Lived Underground Without a Clock | `arcticExpeditionCamp` | `dr_einstein`, `inventor_priya`, `narrator_leo` |
+| 20 | `fake_mona_lisa_genius` | Noir | How Stealing One Painting Made It Famous Worldwide | `museumGallery` | `forger_julian`, `curator_elise`, `detective_mira` |
+| 21 | `mirror_rigged_horse_race` | Western | How One Pocket Mirror Rigged a Horse Race | `wildWestMainStreet` | `gambler_ace`, `sheriff_wyatt`, `saloon_belle` |
+| 22 | `teleportation_paradox` | Sci-Fi | The Terrifying Problem With Teleportation Machines | `orbitalSpaceStation` | `time_chronos`, `cyber_aria`, `clone_alpha` |
+| 23 | `one_man_stopped_nuclear_war` | Nautical | The One Submarine Officer Who Refused to Launch | `submarineControlRoom` | `diver_nemo`, `captain_henrik`, `admiral_nelson` |
+| 24 | `shape_saved_rollercoasters` | Science | The Simple Shape That Saved Roller Coasters | `victorianLab` | `inventor_priya`, `narrator_leo`, `intern_toby` |
+| 25 | `town_built_around_button` | Fantasy | The Secret Button That Ran an Entire Town | `clockworkTrainStation` | `clockmaker_gideon`, `mayor_hargrove`, `detective_mira` |
 
-## Named Cast & Side Character Roster (`engine/rig/castLibrary.ts`)
-- **Captain Henrik (`henrik`)** — Heroic navy double-breasted coat, gold epaulettes, curved feathered Admiral Tricorne, brass Spyglass (`handR`).
-- **King Gustav (`gustav`)** — Broad-shouldered crimson royal coat, white ermine collar, flowing dark velvet cape, jeweled 5-point gold Crown, golden Scepter (`handR`).
-- **Master Nils (`nils`)** — Slim anxious chief engineer in warm amber coat, sculpted curls, tilted beret, sweatdrop, rolled Blueprint Scroll (`handR`).
-- **Narrator Leo (`leo`)** — Sarcastic host in deep teal editorial blazer, crimson tie, sculpted pompadour, rectangular glasses, electric cyan rim-light.
-- **Detective Mira (`mira`)** — Sharp-eyed investigator in camel trench coat, wavy bob haircut, maroon tie.
-- **Judge Otto (`otto`)** — Flustered royal magistrate in charcoal robe, powdered curly wig, spectacles, wooden Gavel (`handR`).
-- **Inventor Priya (`priya`)** — Brilliant scientist sidekick in forest-sage coat, curly hair, glasses, gold trim.
-- **Harbor Citizen (`citizen`)** — Modular crowd & side character template (recolor coat/hair/skin for instant diverse background crowds!).
+> Run `getStory("samurai_flying_thunder")` from `RaghuClips/engine` to retrieve the complete spoken script, cast list, prop list, movie location, and 8-beat camera director plan programmatically!

@@ -3,7 +3,8 @@ import { ThreeCanvas } from "@remotion/three";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
-import { createCinemaGallery } from "./CinemaGallery";
+import { CinemaGradeOverlay } from "../cinema/CinemaGrade";
+import { createCinemaGallery, getGalleryMood } from "./CinemaGallery";
 
 const GalleryDriver: React.FC<{ frame: number }> = ({ frame }) => {
   const { camera, scene } = useThree();
@@ -31,10 +32,11 @@ export const CinemaGalleryView: React.FC = () => {
         height={height}
         shadows="percentage"
         gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.08 }}
-        camera={{ fov: 46, near: 0.12, far: 700, position: [0, 2, 6.8] }}
+        camera={{ fov: 40, near: 0.12, far: 700, position: [0, 2, 6.8] }}
       >
         <GalleryDriver frame={frame} />
       </ThreeCanvas>
+      <CinemaGradeOverlay mood={getGalleryMood(frame)} />
     </div>
   );
 };

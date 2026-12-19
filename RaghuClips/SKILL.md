@@ -26,9 +26,11 @@ RaghuClips/
 ├── docs/                                # Verified 5-Try + Multi-Genre + Movie-Set visual proof stills
 └── engine/
     ├── index.ts                         # Single barrel export for the entire RaghuClips studio engine
-    ├── cinema/                          # BLENDER-LEVEL THREE.JS SHADERS, ATMOSPHERE & MOTION
+    ├── cinema/                          # BLENDER-LEVEL THREE.JS SHADERS, ATMOSPHERE, CAMERA DIRECTOR & MOTION
     │   ├── cinemaMaterials.ts           # 2/3-band cel+Fresnel+spec, brushed metal, glass & GLSL fire/lava/hologram/aurora
     │   ├── cinemaAtmosphere.ts          # 4-point cinema light rig, practical PointLight halos, sky dome & GPU InstancedMesh weather
+    │   ├── cameraDirector.ts            # 14 Hollywood shot types (Low-Angle, OTS, ECU, Vertigo, Crane, Dutch) + CameraTimeline
+    │   ├── CinemaGrade.tsx              # DaVinci/Blender-style Remotion mood vignette & atmospheric bloom compositor overlay
     │   └── motionSystem.ts              # Catmull-Rom walkAlongPath/runAlongPath (0 foot-slide!), lookAtTarget & springDamp
     ├── rig/                             # PURE THREE.JS 3-LAYER RIG + 200 PRECODED CAST + 25 MOVEMENTS
     │   ├── skeletonNodes.ts             # Layer 1: Connected THREE.Group bone hierarchy + analytic 2-bone IK + X-Ray debug
