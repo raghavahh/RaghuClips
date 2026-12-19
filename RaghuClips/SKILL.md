@@ -16,7 +16,7 @@ description: Build 2K (1440x2560, 30fps) vertical animated story Shorts in Pure 
 RaghuClips/
 ├── SKILL.md                             # Master A-Z AI production skill (this file)
 ├── NOTICE.md & LICENSE-mr-omi           # MIT license & upstream attribution
-├── references/                          # 6 MODULAR PRODUCTION MANUALS (read only the step you need!)
+├── references/                          # 7 MODULAR PRODUCTION MANUALS (read only the step you need!)
 │   ├── 01_SCRIPT_AND_SARCASM.md         # 8-beat viral script formula, 3.6-3.8 w/s cadence, sarcasm & quotes
 │   ├── 02_3LAYER_NODE_RIG_AND_ACTING.md # 3-layer node rig, 200 cast, 25 IK movements & 3-point lighting
 │   ├── 03_CODED_PROPS_AND_4PLANE_SETS.md # 500 coded props, 20 locations, SmoothBuilder, painted.ts & cutaways
@@ -59,8 +59,11 @@ RaghuClips/
     │   ├── camera.ts                    # Flying 3D Catmull-Rom splineFly() + snapZoom, whipReveal, dollyMove, orbitArc, beatHold, kicks
     │   ├── vfx.ts                    # Self-contained 2D comic VFX (fire, explosion, muzzle flash, splinters, exclaim, speedlines)
     │   └── Captions.tsx              # Active word-by-word pop captions at 74% lower-third safe zone
-    ├── stories/                      # STORY BANK & CAST PAIRING TEMPLATES
-    │   ├── STORY_BANK.md             # 5 original viral-ready story blueprints with hooks, sarcasm, analogies & callbacks
+    ├── stories/                      # 25 VIRAL STORIES + AUTOMATED RETENTION ENGINE
+    │   ├── STORY_BANK.md             # 25 original viral-ready story blueprints with hooks, sarcasm, analogies & callbacks
+    │   ├── storyBank25.ts            # 25 full typed 115-150w sarcastic scripts & 8-beat shot plans
+    │   ├── viralStoryEngine.ts       # Automated 0-100 viral retention auditor, open-loop & tricked-video framework
+    │   ├── storyViralLoops.ts        # Seamless loop-bridges, swipe-killer hooks & background Easter eggs (25/25 PASS!)
     │   └── storyRegistry.ts          # Typed StoryBlueprint registry linking cast, coded props, moods & beats
     ├── audio/                        # VOICE PREP, LIP-SYNC & -14.1 LUFS PHYSICAL AUDIO MASTERING
     │   ├── prep_voice.py             # voice_raw.mp3 -> 48kHz trimmed voice.wav + faster_whisper words.json + 30fps voice_rms.json
@@ -101,7 +104,7 @@ Every character in every episode MUST be constructed via `createCharacterRig(sty
 
 1. **Pick or Write an Original Story** (see `engine/stories/STORY_BANK.md`): Create working folder strictly inside `VIDEOS RENDER/VIDEOS RAW/<STORY_NAME>/`. Write `SCRIPT.md` (~55–75 s, 3.6–3.8 words/s, cold hook at `0.00 s`, sharp deadpan sarcasm, 3–8 word in-character quotes, everyday analogy, ironic twist ending).
 2. **Voice, Word Timings & Lip-Sync:** Generate `voice/voice_raw.mp3` and run `python RaghuClips/engine/audio/prep_voice.py <story>/voice/voice_raw.mp3` -> emits 48 kHz trimmed `voice.wav`, `words.json`, and 30 fps `voice_rms.json`.
-3. **Assemble Cast & 17 Coded Props:** Import named characters from `castLibrary.ts` (or author custom `CharacterStyle` entries) and place coded props from `props.ts` with 4-plane depth (foreground lens frame, hero stage, detailed painted midground, layered horizon + `addGodRay` + dust motes).
+3. **Assemble Cast & Coded Props:** Spawn from 200 precoded cast (`spawnCast(id)`), 500 precoded animated props (`spawnProp(id)`), and 20 movie-level 4-plane locations (`buildLocation(id)`) with foreground lens frame, hero stage, detailed painted midground, layered horizon, `addGodRay`, and GPU weather/dust motes.
 4. **Choreograph 22–32 Shots (`camera.ts`):** Average `2.0–3.2 s` per shot combining `splineFly()` flying camera paths, `snapZoom()` punchlines (`2 f` before stressed words), `whipReveal()` visual irony pans/tilts, `dollyMove()`, `orbitArc()`, `beatHold()` living stops, and `applyKicks()`.
 5. **Run Mathematical Checkers FIRST (`checkers/`):** Verify `camera_check.ts` and `contacts.ts` both print **`OVERALL CHECKER RESULT: PASS`** before rendering!
 6. **Mandatory Visual Verification Loop:** Render 6–10 key stills across all sets & moods, visually inspect EVERY still, fix any framing/lighting/clipping flaws, and loop until spotless.

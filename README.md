@@ -85,4 +85,4 @@ RaghuClips/
 - **Master Studio & Viral Audit (`verifyCatalog.ts`):** **500/500 props PASS · 200/200 cast PASS · 20/20 locations PASS · 25/25 viral stories PASS (avg 92/100) · 14/14 Hollywood cameras PASS · 25/25 IK movements PASS**.
 - **Python DSP & QA Suite (`python -m py_compile`):** **9/9 scripts OK**.
 
-> **Repo Hygiene (`.gitignore`):** All local raw episode working folders (`VIDEOS RENDER/`), final video renders (`*.mp4`, `*.wav`, `*.mp3`), and private/upstream study repos (`RICKCLIPS/`, `claude-animated-shorts/`, `cartoon-shorts-kit/`) are strictly excluded from Git.
+> **Repo Hygiene (`.gitignore`):** This repository contains ONLY the self-contained `RaghuClips/` studio engine & AI skill. All local raw episode working folders (`VIDEOS RENDER/`) and rendered media files (`*.mp4`, `*.wav`, `*.mp3`) are strictly excluded from Git.
