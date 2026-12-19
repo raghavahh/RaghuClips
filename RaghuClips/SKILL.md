@@ -22,7 +22,8 @@ RaghuClips/
 │   ├── 03_CODED_PROPS_AND_4PLANE_SETS.md # 500 coded props, 20 locations, SmoothBuilder, painted.ts & cutaways
 │   ├── 04_FLYING_CAMERA_AND_CUTS.md     # Exact distance/FOV/stop tables, splineFly(), snapZoom(), whipReveal()
 │   ├── 05_AUDIO_CAPTIONS_AND_QA.md      # prep_voice.py, -14.1 LUFS audio, 74% captions, 2K render & known fixes
-│   └── 06_THREEJS_BLENDER_MASTERY.md    # Blender->Three.js mapping, GLSL shaders, GPU InstancedMesh weather & 1-line APIs
+│   ├── 06_THREEJS_BLENDER_MASTERY.md    # Blender->Three.js mapping, GLSL shaders, GPU InstancedMesh weather & 1-line APIs
+│   └── 07_ZEROCUT_FLIGHT_AND_VIRAL_LOOPS.md # Zero-cut FPV infinite loops (CUTS: 0) & 50M-view open-loop/tricked-video playbook
 ├── docs/                                # Verified 5-Try + Multi-Genre + Movie-Set visual proof stills
 └── engine/
     ├── index.ts                         # Single barrel export for the entire RaghuClips studio engine
@@ -30,6 +31,7 @@ RaghuClips/
     │   ├── cinemaMaterials.ts           # 2/3-band cel+Fresnel+spec, brushed metal, glass & GLSL fire/lava/hologram/aurora
     │   ├── cinemaAtmosphere.ts          # 4-point cinema light rig, practical PointLight halos, sky dome & GPU InstancedMesh weather
     │   ├── cameraDirector.ts            # 14 Hollywood shot types (Low-Angle, OTS, ECU, Vertigo, Crane, Dutch) + CameraTimeline
+    │   ├── zeroCutFlight.ts             # ZERO-CUT continuous FPV spline flight + infinite seamless loop (CUTS: 0, LOOP: 0.0000!)
     │   ├── CinemaGrade.tsx              # DaVinci/Blender-style Remotion mood vignette & atmospheric bloom compositor overlay
     │   └── motionSystem.ts              # Catmull-Rom walkAlongPath/runAlongPath (0 foot-slide!), lookAtTarget & springDamp
     ├── rig/                             # PURE THREE.JS 3-LAYER RIG + 200 PRECODED CAST + 25 MOVEMENTS

@@ -26,6 +26,8 @@ import { POSE_NAMES, poseCheerVictory, poseFacepalm, poseGavelSlam, poseJump, po
 import { CAST_200, CAST_COUNT, CAST_IDS, listCastByGenre } from "../rig/castRoster200";
 import { buildSkeletonNodes, DEFAULT_DIMS } from "../rig/skeletonNodes";
 import { STORY_BANK_25, STORY_COUNT } from "../stories/storyBank25";
+import { auditAll25Stories } from "../stories/storyViralLoops";
+import { ZERO_CUT_FLIGHT } from "./ZeroCutShowcase";
 import { pose } from "../world/camera";
 import { LOCATION_COUNT, LOCATION_IDS } from "../world/locationLibrary";
 import { PROP_CATALOG_500, PROP_COUNT, PROP_IDS, listPropsByCategory } from "../world/propCatalog500";
@@ -127,11 +129,17 @@ assert(rig.group.children.length >= 4, "Cinema light rig invalid");
 const rain = createWeatherSystem("rain", { count: 100 });
 rain.update(1.2);
 
+const viralSummary = auditAll25Stories();
+assert(viralSummary.passed === 25, `Viral script audit failed (${viralSummary.passed}/25 passed)`);
+const zeroCutCheck = checkCamera(ZERO_CUT_FLIGHT.checkSpec);
+assert(zeroCutCheck.pass, `Zero-cut loop check failed:\n${zeroCutCheck.lines.join("\n")}`);
+
 console.log(`=== RAGHUCLIPS MASTER STUDIO AUDIT ===`);
 console.log(`PRECODED PROPS:     ${PROP_COUNT} (10 categories × 50) -> PASS`);
 console.log(`PRECODED CAST:      ${CAST_COUNT} (10 genres × 20) -> PASS`);
 console.log(`PRECODED LOCATIONS: ${LOCATION_COUNT} (4-plane movie sets) -> PASS`);
-console.log(`VIRAL STORIES:      ${STORY_COUNT} full scripts + shot plans + cross-checked IDs -> PASS`);
+console.log(`VIRAL STORIES:      ${STORY_COUNT} full scripts + 25/25 viral audit (avg ${viralSummary.avgScore}/100) -> PASS`);
+console.log(`ZERO-CUT FLIGHT:    CUTS 0/0 + LOOP gap 0.0000 + STILL 0.0% -> PASS`);
 console.log(`HOLLYWOOD CAMERAS:  ${CAMERA_SHOT_TYPES.length} shot types + CameraTimeline checkCamera -> PASS`);
 console.log(`IK MOVEMENTS:       ${POSE_NAMES.length} + spline walk/run paths -> PASS`);
 console.log(camCheck.lines.join("\n"));
