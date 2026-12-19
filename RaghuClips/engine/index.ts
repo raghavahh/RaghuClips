@@ -1,31 +1,48 @@
-// RAGHUCLIPS · UNIFIED ENGINE BARREL EXPORT
-// Import everything cleanly from one place inside any episode!
+// RAGHUCLIPS · ENGINE BARREL EXPORT ("engine/index.ts")
+// Clean single import surface for the complete Blender-grade Pure Three.js Studio Engine:
+// 3-Layer Rig + 200 Cast + 25 IK Movements + 500 Animated Props + 20 Movie Locations + Checkers!
+
+// 1. Blender-Grade Cinema Materials, Lighting, GPU Weather & Path Choreography
+export * from "./cinema/cinemaMaterials";
+export * from "./cinema/cinemaAtmosphere";
+export * from "./cinema/motionSystem";
+
+// 2. 3-Layer Pure Three.js Connected Node Rig, 25 IK Poses & 200 Precoded Characters
 export {
   DEFAULT_DIMS,
-  aimBoneDown,
   buildSkeletonNodes,
   setSkeletonDebugVisible,
   solveIK2,
   updateSkeletonPose,
+  type RigDims,
+  type SkeletonNodes,
+  type RigPose,
 } from "./rig/skeletonNodes";
-export type { RigDims, RigPose, SkeletonNodes } from "./rig/skeletonNodes";
-export * from "./rig/faceRig";
 export * from "./rig/outerLayers";
+export * from "./rig/faceRig";
 export * from "./rig/characterRig";
-export * from "./rig/castLibrary";
 export * from "./rig/actingLibrary";
+export * from "./rig/castLibrary";
+export * from "./rig/castRoster200";
 
+// 3. 500 Precoded Animated Props, 20 Movie Locations, Painted World, Sea, Cloth, Ropes & Flying Camera
 export * from "./world/palette";
 export * from "./world/inkHull";
 export * from "./world/painted";
 export * from "./world/builder";
 export * from "./world/props";
+export * from "./world/propBuilders";
+export * from "./world/propCatalog500";
+export * from "./world/locationLibrary";
 export * from "./world/sea";
 export * from "./world/cloth";
 export * from "./world/rope";
-export * from "./world/camera";
 export * from "./world/setcraft";
+export * from "./world/camera";
 export * from "./world/vfx";
 export * from "./world/Captions";
 
+// 4. Story Blueprints & Automated Checkers
 export * from "./stories/storyRegistry";
+export { checkCamera } from "./checkers/camera_check";
+export { checkContacts, capsuleAir } from "./checkers/contacts";

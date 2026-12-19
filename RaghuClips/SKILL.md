@@ -1,12 +1,12 @@
 ---
 name: raghuclips
-description: Build 2K (1440x2560, 30fps) vertical animated story Shorts in pure Three.js + Remotion using RaghuClips' original Editorial Graphic-Novel 2.5D signature style — 3-layer node-connected characters (skeleton nodes + IK -> sculpted 2.5D outer layers -> smooth-normal ink outline), 17+ coded animated props, painted non-low-poly 3D worlds, flying spline cameras, automated camera/contact checkers, active word-by-word captions, audio-RMS lip-sync, and -14.1 LUFS physical-modeled audio.
+description: Build 2K (1440x2560, 30fps) vertical animated story Shorts in Pure Three.js + Remotion at near-Blender movie quality — 3-layer node-connected 2.5D characters (200 precoded cast across 10 genres, 12 sculpted hairs, 16 hats, 25 IK movements & spline path walking), 500 precoded animated 3D props across 10 categories, 20 movie-level 4-plane 3D locations with GPU-instanced weather & practical lights, flying spline cameras, automated camera/contact checkers, word-sync captions, RMS lip-sync, and -14.1 LUFS audio.
 ---
 
-# RaghuClips — Unified 2.5D+3D Cinema Shorts Skill (`A–Z`)
+# RaghuClips — Blender-Level Pure Three.js 2.5D+3D Shorts Skill (`A–Z`)
 
 > **ZERO TALL-TALE STICK-FIGURE CLONES. ZERO LOW-POLY.**
-> Every video built with `RaghuClips/` uses our original **Editorial Graphic-Novel 2.5D** visual identity inside smooth, hand-painted, ink-outlined pure Three.js worlds.
+> Every video built with `RaghuClips/` uses our original **Editorial Graphic-Novel 2.5D Cinema** identity powered by **500 precoded animated Three.js props**, **200 precoded named characters**, **25 IK movements**, and **20 movie-level 3D locations**.
 
 ---
 
@@ -14,35 +14,44 @@ description: Build 2K (1440x2560, 30fps) vertical animated story Shorts in pure 
 
 ```text
 RaghuClips/
-├── SKILL.md                          # Master A-Z AI production skill (this file)
-├── NOTICE.md & LICENSE-mr-omi        # MIT license & upstream attribution
-├── references/                       # 5 MODULAR STEP-BY-STEP PRODUCTION MANUALS (read only the step you need!)
-│   ├── 01_SCRIPT_AND_SARCASM.md      # 8-beat viral script formula, 3.6-3.8 w/s cadence, sarcasm & quotes
-│   ├── 02_3LAYER_NODE_RIG_AND_ACTING.md # 3-layer node rig, IK targets, actingLibrary.ts & 3-point lighting
-│   ├── 03_CODED_PROPS_AND_4PLANE_SETS.md # All 21 CodedProps, SmoothBuilder, painted.ts, 4-plane depth & cutaways
-│   ├── 04_FLYING_CAMERA_AND_CUTS.md  # Exact distance/FOV/stop tables, splineFly(), snapZoom(), whipReveal()
-│   └── 05_AUDIO_CAPTIONS_AND_QA.md   # prep_voice.py, -14.1 LUFS audio, 74% captions, 2K render & known fixes
-├── docs/                             # 5-Try verified visual evolution stills (nautical + urban café plaza!)
+├── SKILL.md                             # Master A-Z AI production skill (this file)
+├── NOTICE.md & LICENSE-mr-omi           # MIT license & upstream attribution
+├── references/                          # 6 MODULAR PRODUCTION MANUALS (read only the step you need!)
+│   ├── 01_SCRIPT_AND_SARCASM.md         # 8-beat viral script formula, 3.6-3.8 w/s cadence, sarcasm & quotes
+│   ├── 02_3LAYER_NODE_RIG_AND_ACTING.md # 3-layer node rig, 200 cast, 25 IK movements & 3-point lighting
+│   ├── 03_CODED_PROPS_AND_4PLANE_SETS.md # 500 coded props, 20 locations, SmoothBuilder, painted.ts & cutaways
+│   ├── 04_FLYING_CAMERA_AND_CUTS.md     # Exact distance/FOV/stop tables, splineFly(), snapZoom(), whipReveal()
+│   ├── 05_AUDIO_CAPTIONS_AND_QA.md      # prep_voice.py, -14.1 LUFS audio, 74% captions, 2K render & known fixes
+│   └── 06_THREEJS_BLENDER_MASTERY.md    # Blender->Three.js mapping, GLSL shaders, GPU InstancedMesh weather & 1-line APIs
+├── docs/                                # Verified 5-Try + Multi-Genre + Movie-Set visual proof stills
 └── engine/
-    ├── index.ts                      # Single barrel export for the entire RaghuClips engine
-    ├── rig/                          # PURE THREE.JS 3-LAYER NODE-CONNECTED 2.5D CHARACTER RIG
-    │   ├── skeletonNodes.ts          # Layer 1: Connected THREE.Group bone hierarchy + analytic 2-bone IK + X-Ray debug
-    │   ├── outerLayers.ts            # Layer 2 & 3: Silky 28-pt lathe head, seamless tailored coat, hats, hair + cel/rim + inkHull
-    │   ├── faceRig.ts                # Curved 2.5D graphic face plane: colored irises, 10 emotions, sweatdrop, VOICE_RMS lip-sync
-    │   ├── characterRig.ts           # Unified createCharacterRig() API + attachToNode() + worldPosOf()
-    │   ├── actingLibrary.ts          # 9 ready-to-use IK acting poses + autoBlink() + blendPose() + gavelSlam()
-    │   └── castLibrary.ts            # 8 named original main & side characters (Henrik, Gustav, Nils, Leo, Mira, Otto, Priya, Citizen)
-    ├── world/                        # SMOOTH HAND-PAINTED 3D WORLD, 21 CODED PROPS & FLYING CAMERAS
-    │   ├── palette.ts                # 5 curated graphic-novel moods (editorialDay, royalAmber, stormLantern, sunsetCoral, noirMidnight)
-    │   ├── inkHull.ts                # Smooth-normal corner-sealed inverted-hull colored ink outlines (#1a1326)
-    │   ├── painted.ts                # 1024px deterministic triplanar paintedWood, paintedStone, paintedTile, paintedPlaster, paintedMetal
-    │   ├── builder.ts                # SmoothBuilder using RoundedBoxGeometry (never blocky low-poly!)
-    │   ├── props.ts                  # 21 Coded Animated Props (nautical, palace, urban café/plaza, cutaway & hand-held props)
-    │   ├── sea.ts                    # GLSL animated painted ocean with buoyancy sea.height(), comma strokes & hull wakes
-    │   ├── cloth.ts                  # Self-contained wind-billowing backlit cloth & striped sails
-    │   ├── rope.ts                   # Single-draw-call catenary ropes, floor coils & swaying ratlines
-    │   ├── setcraft.ts               # Volumetric god-rays, arched windows, heraldic banners, curling storm wave, readable cards
-    │   ├── camera.ts                 # Flying 3D Catmull-Rom splineFly() + snapZoom, whipReveal, dollyMove, orbitArc, beatHold, kicks
+    ├── index.ts                         # Single barrel export for the entire RaghuClips studio engine
+    ├── cinema/                          # BLENDER-LEVEL THREE.JS SHADERS, ATMOSPHERE & MOTION
+    │   ├── cinemaMaterials.ts           # 2/3-band cel+Fresnel+spec, brushed metal, glass & GLSL fire/lava/hologram/aurora
+    │   ├── cinemaAtmosphere.ts          # 4-point cinema light rig, practical PointLight halos, sky dome & GPU InstancedMesh weather
+    │   └── motionSystem.ts              # Catmull-Rom walkAlongPath/runAlongPath (0 foot-slide!), lookAtTarget & springDamp
+    ├── rig/                             # PURE THREE.JS 3-LAYER RIG + 200 PRECODED CAST + 25 MOVEMENTS
+    │   ├── skeletonNodes.ts             # Layer 1: Connected THREE.Group bone hierarchy + analytic 2-bone IK + X-Ray debug
+    │   ├── outerLayers.ts               # Layer 2 & 3: 28-pt lathe head, tailored coat, 12 hairs, 16 hats, armor/capes + inkHull
+    │   ├── faceRig.ts                   # Curved 2.5D graphic face plane: colored irises, 10 emotions, sweatdrop, VOICE_RMS lip-sync
+    │   ├── characterRig.ts              # Unified createCharacterRig() API + attachToNode() + worldPosOf()
+    │   ├── actingLibrary.ts             # 25 procedural IK acting poses & movements + autoBlink() + blendPose()
+    │   ├── castLibrary.ts               # 8 iconic hero aliases (Henrik, Gustav, Nils, Leo, Mira, Otto, Priya, Citizen)
+    │   └── castRoster200.ts             # 200 PRECODED NAMED CHARACTERS (10 genres × 20) + 1-line spawnCast(id)
+    ├── world/                           # 500 PRECODED ANIMATED PROPS + 20 MOVIE LOCATIONS + FLYING CAMERAS
+    │   ├── palette.ts                   # 5 curated graphic-novel moods (editorialDay, royalAmber, stormLantern, sunsetCoral, noirMidnight)
+    │   ├── inkHull.ts                   # Smooth-normal corner-sealed inverted-hull colored ink outlines (#1a1326)
+    │   ├── painted.ts                   # 1024px deterministic triplanar paintedWood, paintedStone, paintedTile, paintedPlaster, paintedMetal
+    │   ├── builder.ts                   # SmoothBuilder using RoundedBoxGeometry (never blocky low-poly!)
+    │   ├── props.ts                     # 21 Handcrafted Hero CodedProps
+    │   ├── propBuilders.ts              # 28 Sculptural Three.js Prop Builders (lathes, gears, neon, chandeliers, arches, vehicles)
+    │   ├── propCatalog500.ts            # 500 PRECODED ANIMATED PROPS (10 categories × 50) + 1-line spawnProp(id) & searchProps()
+    │   ├── locationLibrary.ts           # 20 PRECODED MOVIE-LEVEL 3D LOCATIONS + 1-line buildLocation(id)
+    │   ├── sea.ts                       # GLSL animated painted ocean with buoyancy sea.height(), comma strokes & hull wakes
+    │   ├── cloth.ts                     # Self-contained wind-billowing backlit cloth & striped sails
+    │   ├── rope.ts                      # Single-draw-call catenary ropes, floor coils & swaying ratlines
+    │   ├── setcraft.ts                  # Volumetric god-rays, arched windows, heraldic banners, curling storm wave, readable cards
+    │   ├── camera.ts                    # Flying 3D Catmull-Rom splineFly() + snapZoom, whipReveal, dollyMove, orbitArc, beatHold, kicks
     │   ├── vfx.ts                    # Self-contained 2D comic VFX (fire, explosion, muzzle flash, splinters, exclaim, speedlines)
     │   └── Captions.tsx              # Active word-by-word pop captions at 74% lower-third safe zone
     ├── stories/                      # STORY BANK & CAST PAIRING TEMPLATES

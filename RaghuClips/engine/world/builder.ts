@@ -56,6 +56,14 @@ export class SmoothBuilder {
     return this.put(new THREE.SphereGeometry(r, segs, Math.max(12, segs - 4)), m, [x, y, z], [0, 0, 0], s);
   }
 
+  sph(r: number, m: THREE.Material, x = 0, y = 0, z = 0, segs = 16) {
+    return this.ball(r, m, x, y, z, [1, 1, 1], segs);
+  }
+
+  cone(r: number, h: number, m: THREE.Material, x = 0, y = 0, z = 0, rot: T3 = [0, 0, 0], segs = 16) {
+    return this.put(new THREE.ConeGeometry(r, h, segs), m, [x, y, z], rot);
+  }
+
   torus(R: number, tube: number, m: THREE.Material, x = 0, y = 0, z = 0, rot: T3 = [0, 0, 0]) {
     return this.put(new THREE.TorusGeometry(R, tube, 12, 28), m, [x, y, z], rot);
   }
