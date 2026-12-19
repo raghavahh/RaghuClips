@@ -1,16 +1,16 @@
 ---
 name: raghuclips
-description: Build 35-40s 100% TELUGU (తెలుగు) 2K (1440x2560, 30fps) vertical animated story Shorts in Pure Three.js + Remotion at near-Blender movie quality — Ending-First Circular Twist + Nested Question-Chain Open/Closed Loop hooks, real physics-based sinking/spring/rigid-body animations, 12-24+ living watching crowds, disciplined locked 35mm/50mm/65mm cinema prime lenses (ZERO zoom pumping), 3-layer node-connected 2.5D cast (200 precoded), 500 precoded animated props, 20 movie sets, native Telugu word-sync captions, Telugu TTS/RMS lip-sync, and -14.1 LUFS audio.
+description: Build 1-minute (55-62s) 100% TELUGU (తెలుగు) pure narrative animated story Shorts in 2K (1440x2560, 30fps) with Pure Three.js + Remotion — immersive storytelling with named characters & dialogue (never dry explainer quizzes), real physics-based sinking/spring/rigid-body animations, 12-24+ living watching crowds, locked 35mm/50mm/65mm cinema prime lenses (ZERO zoom pumping), 3-layer node-connected 2.5D cast (200 precoded), 500 coded props, 20 movie sets, Telugu word-sync captions, and clean voice+Foley -14.1 LUFS audio.
 ---
 
 # RaghuClips — Blender-Level Pure Three.js 2.5D+3D Shorts Skill (`A–Z`)
 
-> **GLOBAL MANDATORY RULES (EVERY NEW SHORT FROM NOW ON):**
-> - **100% TELUGU ONLY (`తెలుగు`):** Native conversational Telugu scripts, Telugu TTS (`te-IN-MohanNeural` / `te-IN-ShrutiNeural`), and crisp Telugu Unicode word-sync captions (`Noto Sans Telugu` / `Nirmala UI`).
-> - **35–40 SECONDS MAX (`1,050–1,200 frames @ 30fps`):** Show the **ENDING FIRST at `0.0s`** → rewind & continue via the **Nested Question-Chain Ladder** (every answer becomes a sharper question making viewers doubt themselves!) → **twist right back into the exact opening shot** with a seamless Telugu loop-bridge!
-> - **REAL PHYSICS + LIVING CROWDS:** Hydrostatic sinking physics, foaming water bursts, bubbles, debris, spring-dampers, rigid-body gravity (`physicsEngine.ts`) + `12–24+` watching/cheering/gasping spectators (`livingCrowd.ts`).
+> **FIXED GLOBAL PLAN (MANDATORY FOR EVERY NEW SHORT FROM NOW ON):**
+> - **100% TELUGU ONLY (`తెలుగు`):** Natural conversational spoken Telugu storytelling, Telugu TTS (`te-IN-MohanNeural` / `te-IN-ShrutiNeural`), and crisp Telugu Unicode word-sync captions (`Noto Sans Telugu` / `Nirmala UI`).
+> - **1-MINUTE (`55–62 SECONDS`) PURE NARRATIVE STORYTELLING:** Tell a gripping **60-second animated mini-movie** with named characters, spoken in-character Telugu dialogue quotes, rising human conflict, physical set-piece action, and an ironic twist ending! **NEVER sound like a dry quiz or Wikipedia explainer!**
+> - **REAL PHYSICS + LIVING CROWDS:** Hydrostatic sinking physics, foaming water spray, bubbles, debris, spring-dampers, rigid-body gravity (`physicsEngine.ts`) + `12–24+` watching/cheering/gasping spectators (`livingCrowd.ts`).
 > - **DISCIPLINED `35mm / 50mm / 65mm` PRIME LENSES ONLY:** **ZERO unnecessary zooming in and out!** Lock focal length per shot (`cinemaLenses.ts`) and move the camera physically like a real dolly/crane/steadicam.
-> - **ZERO TALL-TALE STICK-FIGURE CLONES. ZERO LOW-POLY.** Original **Editorial Graphic-Novel 2.5D Cinema** powered by **500 props**, **200 cast**, **25 IK movements**, and **20 movie sets**.
+> - **CLEAN AUDIO:** Expressive Telugu narration + realistic physics Foley SFX ONLY (`-14.1 LUFS`, NO background music by default).
 
 ---
 
@@ -110,10 +110,10 @@ Every character in every episode MUST be constructed via `createCharacterRig(sty
 
 ---
 
-## 3. Mandatory 8-Step Global Episode Workflow (100% Telugu · 35–40s · Physics · 35–65mm Primes)
+## 3. Mandatory 8-Step Global Episode Workflow (1-Min Pure Narrative Telugu · Physics · 35–65mm Primes)
 
-1. **Pick or Write a 35–40s 100% Telugu Circular Question-Chain Story** (`engine/stories/teluguViralEngine.ts` + `references/08_TELUGU_35S_CIRCULAR_HOOKS_AND_PHYSICS.md`): Create working folder strictly inside `VIDEOS RENDER/VIDEOS RAW/<STORY_NAME>/`. Write `script_te.txt` (85–110 natural spoken Telugu words = **35–40s MAX**): **Beat 1** shows the shocking **ENDING FIRST at `0.0s`** + opens `Q1` → **Beats 2–4** answer every question *as the next sharper question* making viewers doubt themselves → **Beat 5** twists expectation & returns to the **EXACT opening shot** with a half-sentence Telugu loop-bridge! Pass `auditTeluguCircularStory()`.
-2. **Native Telugu Voiceover, Exact Word Timings & Lip-Sync:** Run `python RaghuClips/engine/audio/generate_telugu_voice.py <story> <story>/script_te.txt te-IN-MohanNeural +8%` then `python RaghuClips/engine/audio/prep_voice.py <story> <story>/render/src/<story> --lang te` -> emits trimmed 48 kHz `voice.wav`, exact Telugu Unicode `words.json`, and 30 fps `voice_rms.json`.
+1. **Write a 1-Minute (`55–62s`) Pure Narrative Telugu Story** (`engine/stories/teluguViralEngine.ts` + `references/08_TELUGU_35S_CIRCULAR_HOOKS_AND_PHYSICS.md`): Create working folder strictly inside `VIDEOS RENDER/VIDEOS RAW/<STORY_NAME>/`. Write `script_te.txt` (`~105–120` natural conversational Telugu words = **55–62s**): vivid scene hook → sudden disaster/inciting spark → living character conflict with **spoken in-character Telugu dialogue quotes** → hidden flaw escalation → physical set-piece climax → hilarious/ironic twist payoff! **NEVER write a dry quiz/explainer!** Pass `auditTeluguNarrativeStory()`.
+2. **Native Telugu Voiceover, Exact Word Timings & Lip-Sync:** Run `python RaghuClips/engine/audio/generate_telugu_voice.py <story> <story>/script_te.txt te-IN-MohanNeural +18%` then `python RaghuClips/engine/audio/prep_voice.py <story> <story>/render/src --lang te` -> emits trimmed 48 kHz `voice.wav` (`55–62s`), exact Telugu Unicode `words.json`, and 30 fps `voice_rms.json`.
 3. **Assemble Physics World, Cast & Living Crowds:** Spawn from 200 precoded cast (`spawnCast`), 500 precoded animated props (`spawnProp`), 20 movie sets (`buildLocation`), **`12–24+` watching/reacting spectators (`createLivingCrowd`)**, and real deterministic physics (`simulateShipSinking`, `createSinkingFX`, `simulateRigidDrop`, `evalSpring`).
 4. **Choreograph Locked `35mm / 50mm / 65mm` Cinema Prime Cameras (`cinemaLenses.ts`):** Lock ONE cinema prime lens per shot (`35mm = 38°`, `50mm = 27°`, `65mm = 21°`) using `primeDolly()`, `primeOrbit()`, and `primeSteadicam()`. **NEVER zoom in and out unnecessarily during a shot!** Move physically on smooth rails with comfortable headroom and crisp focus.
 5. **Run Mathematical Checkers FIRST (`checkers/`):** Verify `checkCamera({ limits: { maxShotFovDrift: 2.5, maxFov: 44 } })`, `auditLensDiscipline()`, and `contacts.ts` all print **`PASS`** before rendering!

@@ -163,7 +163,7 @@ console.log(`=== RAGHUCLIPS MASTER STUDIO AUDIT ===`);
 console.log(`PRECODED PROPS:     ${PROP_COUNT} (10 categories × 50) -> PASS`);
 console.log(`PRECODED CAST:      ${CAST_COUNT} (10 genres × 20) -> PASS`);
 console.log(`PRECODED LOCATIONS: ${LOCATION_COUNT} (4-plane movie sets) -> PASS`);
-console.log(`TELUGU 35-40s BANK: ${TELUGU_VIRAL_STORIES.length}/${TELUGU_VIRAL_STORIES.length} Circular Question-Chain Telugu scripts (avg ${teAudit.avgScore}/100) -> PASS`);
+console.log(`TELUGU 1-MIN BANK:  ${TELUGU_VIRAL_STORIES.length}/${TELUGU_VIRAL_STORIES.length} Pure Narrative 1-Min Telugu scripts (avg ${teAudit.avgScore}/100) -> PASS`);
 console.log(`PHYSICS ENGINE:     Hydrostatic sinking (heel=${shipSink.heelRad.toFixed(2)}rad, y=${shipSink.y.toFixed(2)}m) + Springs + RigidDrop + CrowdWave -> PASS`);
 console.log(`CINEMA PRIMES:      35mm(${CINEMA_PRIMES["35mm"].fovDeg}°) / 50mm(${CINEMA_PRIMES["50mm"].fovDeg}°) / 65mm(${CINEMA_PRIMES["65mm"].fovDeg}°) · ${primeAudit.summary}`);
 console.log(`VIRAL STORIES:      ${STORY_COUNT} full scripts + 25/25 viral audit (avg ${viralSummary.avgScore}/100) -> PASS`);

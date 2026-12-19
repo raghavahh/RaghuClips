@@ -112,7 +112,7 @@ def main() -> None:
         shutil.copy2(words_path, os.path.join(src_dir, "words.json"))
         shutil.copy2(rms_path, os.path.join(src_dir, "voice_rms.json"))
 
-    in_window = "PASS (35-40s)" if 33.0 <= dur <= 41.0 else f"NOTE ({dur:.1f}s vs 35-40s target)"
+    in_window = "PASS (1-min 52-63s)" if 52.0 <= dur <= 63.0 else f"NOTE ({dur:.1f}s vs 55-62s 1-min target)"
     print(f"LANG={lang} DUR={dur:.3f}s ({in_window}) TOTAL_FRAMES={total_f} WORDS={len(words)} WPS={len(words)/max(dur,0.1):.2f}")
 
 

@@ -1,10 +1,9 @@
-# Reference 01 — Script, Hook, Sarcasm & Storytelling Laws (`RaghuClips`)
+# Reference 01 — 1-Minute Pure Narrative Telugu Storytelling Laws (`RaghuClips`)
 
-> **MANDATORY GLOBAL UPDATE (See `08_TELUGU_35S_CIRCULAR_HOOKS_AND_PHYSICS.md` for full A–Z rules!):**
-> - **Language:** **100% TELUGU ONLY (`తెలుగు`)** — natural spoken conversational Telugu!
-> - **Strict Max Duration:** **`35 – 40 seconds MAX`** (`~85 – 110 spoken Telugu words`, `1,050 – 1,200 frames @ 30 fps`).
-> - **Ending-First Circular Twist:** Show the **shocking ending at `0.0s`** → rewind & continue → **twist viewer expectation** → land **right back on the exact opening shot** with a half-sentence Telugu loop-bridge (`"అందుకే ఆ రోజు..."`).
-> - **Nested Question-Chain Ladder:** Answer every open loop **AS ANOTHER QUESTION** that makes viewers question *themselves*! Pass `auditTeluguCircularStory()` (`stories/teluguViralEngine.ts`).
+> **FIXED GLOBAL PLAN (See `08_TELUGU_35S_CIRCULAR_HOOKS_AND_PHYSICS.md` for full A–Z rules!):**
+> - **Language:** **100% TELUGU ONLY (`తెలుగు`)** — natural conversational spoken Telugu storytelling!
+> - **Fixed Duration:** **`~1 MINUTE` (`55 – 62 seconds` · `~105 – 120 Telugu words`, `1,650 – 1,860 frames @ 30 fps`)**.
+> - **Pure Narrative Mini-Movie (ZERO Quiz/Explainer Lecturing!):** Tell a living 60-second story with named characters, real human ego & fear, **spoken in-character Telugu dialogue quotes**, physical set-piece comedy/drama, and an ironic twist ending! Pass `auditTeluguNarrativeStory()`.
 
 ---
 
