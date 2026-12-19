@@ -1,27 +1,32 @@
-# Reference 05 — Voice, Lip-Sync, Audio Mastering, 2K Render & QA (`RaghuClips`)
+# Reference 05 — 100% Telugu Voice, Lip-Sync, Clean SFX Audio, 2K Render & QA (`RaghuClips`)
 
 ---
 
-## 1. Voice Prep & Automatic 30 fps Lip-Sync (`engine/audio/prep_voice.py`)
+## 1. Native Telugu Voiceover & Exact Word-Boundary Prep (`generate_telugu_voice.py` + `prep_voice.py`)
 
-1. Generate clean English narration (e.g. `edge-tts --voice en-US-AndrewNeural --rate="+22%" --file narration.txt --write-media voice/voice_raw.mp3`).
-2. Run our single-command voice pipeline:
+1. Generate crisp, conversational **100% Telugu (`తెలుగు`)** voiceover (`te-IN-MohanNeural` or `te-IN-ShrutiNeural`) + exact Telugu Unicode word timings:
    ```powershell
-   python "RaghuClips/engine/audio/prep_voice.py" "VIDEOS RENDER/VIDEOS RAW/<STORY>/voice/voice_raw.mp3"
+   python "RaghuClips/engine/audio/generate_telugu_voice.py" "VIDEOS RENDER/VIDEOS RAW/<STORY>" "VIDEOS RENDER/VIDEOS RAW/<STORY>/script_te.txt" te-IN-MohanNeural "+8%"
+   ```
+2. Trim leading silence to `0.00 s`, shift Telugu word timings, verify `35–40s` runtime, and extract 30 fps vocal RMS lip-sync:
+   ```powershell
+   python "RaghuClips/engine/audio/prep_voice.py" "VIDEOS RENDER/VIDEOS RAW/<STORY>" "VIDEOS RENDER/VIDEOS RAW/<STORY>/render/src/<story>" --lang te
    ```
    Produces three synced files inside `voice/`:
    - `voice.wav` — 48 kHz mono 16-bit PCM, leading silence trimmed to `0.00 s`!
-   - `words.json` — Word-level start/end timestamps (`faster_whisper` decoded safely via `ffmpeg` PCM pipe -> numpy array, avoiding PyAV `metadata_errors`!).
+   - `words.json` — Exact UTF-8 Telugu Unicode word start/end timestamps (from `edge-tts` `WordBoundary`, or multilingual `faster_whisper --lang te` fallback for human voice recordings).
    - `voice_rms.json` — Normalized `0.0–1.0` per-frame (30 fps) amplitude envelope wired directly into `faceRig` (`talk: VOICE_RMS[f]`).
+3. **Telugu Captions Law (`engine/world/Captions.tsx`):** Use `'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif` with **`letterSpacing: "0px"`** and **`lineHeight: 1.32`** so Telugu ottulu & gunintalu never break or clip!
 
 ---
 
-## 2. Physical-Modeled Orchestral + Foley Mastering (`engine/audio/`)
+## 2. Clean Voice + Physics Foley SFX Mastering (`engine/audio/`)
 
-**NEVER use bare sine waves.** Build `audio/build_audio.py` importing:
-- `instruments.py` — Karplus-Strong plucked & bowed strings, brass fanfares, timpani, snare rolls (`for rt, rv in I.snare_roll(...): put(buf, I.snare(vel=rv), rt)`).
-- `sfx_gen.py` — Cinema Foley synced to exact animation frames (`frame / 30`): whooshes on whip-pans, thuds on snap-zooms, wood creaks, cannon blasts, splashes, gavel bangs, crashes, crowd cheers.
-- `dsp.py` — Stereo bus mixing, convolution reverb (`convolve_st(buf, make_ir(rt60, seed, pre, hf))[:, :N]`), voice ducking, and broadcast mastering.
+- **Default Global Audio Law:** Master **Telugu Voice + Realistic Physics Foley SFX ONLY** (NO background music by default — keeps deadpan Telugu pacing razor-sharp and clear!). Master to **`-14.1 LUFS`**, **`Peak <= -1.0 dBFS`**.
+- **NEVER use bare sine waves.** Build `audio/build_audio.py` importing:
+  - `sfx_gen.py` — Physics-synced Cinema Foley (`frame / 30`): wind gusts, creaking oak hull, foaming splashes, crowd cheers turning to gasps, rigid-body thuds, gavel bangs, crashes.
+  - `dsp.py` — Stereo bus mixing, convolution reverb (`convolve_st(buf, make_ir(rt60, seed, pre, hf))[:, :N]`), and broadcast mastering.
+  - `instruments.py` — Optional physical-modeled instruments ONLY if music is explicitly requested for a scene.
 
 ### Mandatory Loudness Targets (Verified by `short_qa.py`)
 - **Integrated Loudness:** **`-14.1 LUFS` (`±0.4 LU`)**

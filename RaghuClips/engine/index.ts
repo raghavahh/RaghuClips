@@ -2,10 +2,12 @@
 // Clean single import surface for the complete Blender-grade Pure Three.js Studio Engine:
 // 3-Layer Rig + 200 Cast + 25 IK Movements + 500 Animated Props + 20 Movie Locations + Checkers!
 
-// 1. Blender-Grade Cinema Materials, Lighting, GPU Weather, Camera Director, Zero-Cut Flight, Grade & Motion
+// 1. Blender-Grade Cinema Materials, Lighting, GPU Weather, Camera Director, Cinema Primes, Physics, Zero-Cut Flight, Grade & Motion
 export * from "./cinema/cinemaMaterials";
 export * from "./cinema/cinemaAtmosphere";
 export * from "./cinema/cameraDirector";
+export * from "./cinema/cinemaLenses";
+export * from "./cinema/physicsEngine";
 export * from "./cinema/zeroCutFlight";
 export * from "./cinema/CinemaGrade";
 export * from "./cinema/motionSystem";
@@ -37,6 +39,7 @@ export * from "./world/props";
 export * from "./world/propBuilders";
 export * from "./world/propCatalog500";
 export * from "./world/locationLibrary";
+export * from "./world/livingCrowd";
 export * from "./world/heroShip";
 export * from "./world/sea";
 export * from "./world/cloth";
@@ -46,7 +49,8 @@ export * from "./world/camera";
 export * from "./world/vfx";
 export * from "./world/Captions";
 
-// 4. Story Blueprints (25 Viral Scripts + Seamless Loops + Viral Psychology Auditor) & Checkers
+// 4. Story Blueprints (100% Telugu 35-40s Circular Question-Chain Engine + Legacy Viral Bank) & Checkers
+export * from "./stories/teluguViralEngine";
 export * from "./stories/storyRegistry";
 export * from "./stories/storyBank25";
 export * from "./stories/viralStoryEngine";

@@ -1,7 +1,10 @@
-# Reference 04 — Flying Camera Choreography, Cuts & Framing (`RaghuClips`)
+# Reference 04 — Disciplined `35mm / 50mm / 65mm` Prime Lenses & Camera Choreography (`RaghuClips`)
 
-> **Target Rhythm:** **`22 – 32` distinct shots per `60 – 75 s` Short** (`2.0 – 3.2 s` average shot length).
-> NEVER hold one unchanged static angle for 7 seconds — cut or fly with clear storytelling intent!
+> **MANDATORY CINEMA PRIME LENS LAW (`engine/cinema/cinemaLenses.ts`):**
+> - **NO UNNECESSARY ZOOMING IN AND OUT!** Lock ONE cinema prime lens per shot (`35mm = 38.0°`, `50mm = 27.0°`, `65mm = 21.0°`, rare `85mm = 16.5°`) using `primeDolly()`, `primeOrbit()`, and `primeSteadicam()`.
+> - Move the camera **physically** on smooth dolly/crane/orbit tracks at comfortable distances (`primeDistanceForHeight`) so focus, depth separation, and headroom feel like an ARRI cinema film.
+> - Enforce `maxShotFovDrift: 2.5` in `checkCamera()` and `auditLensDiscipline()`!
+> - **Target Rhythm (35–40s Telugu Short):** **`10 – 16` purposeful prime-locked shots** (`2.2 – 3.6 s` average), ending on the **exact opening shot** for an infinite circular loop!
 
 ---
 

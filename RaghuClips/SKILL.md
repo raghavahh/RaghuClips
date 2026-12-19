@@ -1,12 +1,16 @@
 ---
 name: raghuclips
-description: Build 2K (1440x2560, 30fps) vertical animated story Shorts in Pure Three.js + Remotion at near-Blender movie quality — 3-layer node-connected 2.5D characters (200 precoded cast across 10 genres, 12 sculpted hairs, 16 hats, 25 IK movements & spline path walking), 500 precoded animated 3D props across 10 categories, 20 movie-level 4-plane 3D locations with GPU-instanced weather & practical lights, flying spline cameras, automated camera/contact checkers, word-sync captions, RMS lip-sync, and -14.1 LUFS audio.
+description: Build 35-40s 100% TELUGU (తెలుగు) 2K (1440x2560, 30fps) vertical animated story Shorts in Pure Three.js + Remotion at near-Blender movie quality — Ending-First Circular Twist + Nested Question-Chain Open/Closed Loop hooks, real physics-based sinking/spring/rigid-body animations, 12-24+ living watching crowds, disciplined locked 35mm/50mm/65mm cinema prime lenses (ZERO zoom pumping), 3-layer node-connected 2.5D cast (200 precoded), 500 precoded animated props, 20 movie sets, native Telugu word-sync captions, Telugu TTS/RMS lip-sync, and -14.1 LUFS audio.
 ---
 
 # RaghuClips — Blender-Level Pure Three.js 2.5D+3D Shorts Skill (`A–Z`)
 
-> **ZERO TALL-TALE STICK-FIGURE CLONES. ZERO LOW-POLY.**
-> Every video built with `RaghuClips/` uses our original **Editorial Graphic-Novel 2.5D Cinema** identity powered by **500 precoded animated Three.js props**, **200 precoded named characters**, **25 IK movements**, and **20 movie-level 3D locations**.
+> **GLOBAL MANDATORY RULES (EVERY NEW SHORT FROM NOW ON):**
+> - **100% TELUGU ONLY (`తెలుగు`):** Native conversational Telugu scripts, Telugu TTS (`te-IN-MohanNeural` / `te-IN-ShrutiNeural`), and crisp Telugu Unicode word-sync captions (`Noto Sans Telugu` / `Nirmala UI`).
+> - **35–40 SECONDS MAX (`1,050–1,200 frames @ 30fps`):** Show the **ENDING FIRST at `0.0s`** → rewind & continue via the **Nested Question-Chain Ladder** (every answer becomes a sharper question making viewers doubt themselves!) → **twist right back into the exact opening shot** with a seamless Telugu loop-bridge!
+> - **REAL PHYSICS + LIVING CROWDS:** Hydrostatic sinking physics, foaming water bursts, bubbles, debris, spring-dampers, rigid-body gravity (`physicsEngine.ts`) + `12–24+` watching/cheering/gasping spectators (`livingCrowd.ts`).
+> - **DISCIPLINED `35mm / 50mm / 65mm` PRIME LENSES ONLY:** **ZERO unnecessary zooming in and out!** Lock focal length per shot (`cinemaLenses.ts`) and move the camera physically like a real dolly/crane/steadicam.
+> - **ZERO TALL-TALE STICK-FIGURE CLONES. ZERO LOW-POLY.** Original **Editorial Graphic-Novel 2.5D Cinema** powered by **500 props**, **200 cast**, **25 IK movements**, and **20 movie sets**.
 
 ---
 
@@ -16,21 +20,24 @@ description: Build 2K (1440x2560, 30fps) vertical animated story Shorts in Pure 
 RaghuClips/
 ├── SKILL.md                             # Master A-Z AI production skill (this file)
 ├── NOTICE.md & LICENSE-mr-omi           # MIT license & upstream attribution
-├── references/                          # 7 MODULAR PRODUCTION MANUALS (read only the step you need!)
-│   ├── 01_SCRIPT_AND_SARCASM.md         # 8-beat viral script formula, 3.6-3.8 w/s cadence, sarcasm & quotes
+├── references/                          # 8 MODULAR PRODUCTION MANUALS (read only the step you need!)
+│   ├── 01_SCRIPT_AND_SARCASM.md         # Viral hooks, deadpan sarcasm, beat sheet & cadence
 │   ├── 02_3LAYER_NODE_RIG_AND_ACTING.md # 3-layer node rig, 200 cast, 25 IK movements & 3-point lighting
 │   ├── 03_CODED_PROPS_AND_4PLANE_SETS.md # 500 coded props, 20 locations, SmoothBuilder, painted.ts & cutaways
-│   ├── 04_FLYING_CAMERA_AND_CUTS.md     # Exact distance/FOV/stop tables, splineFly(), snapZoom(), whipReveal()
-│   ├── 05_AUDIO_CAPTIONS_AND_QA.md      # prep_voice.py, -14.1 LUFS audio, 74% captions, 2K render & known fixes
+│   ├── 04_FLYING_CAMERA_AND_CUTS.md     # Disciplined 35mm/50mm/65mm prime lenses, physical moves & checker rules
+│   ├── 05_AUDIO_CAPTIONS_AND_QA.md      # Telugu TTS, prep_voice.py, -14.1 LUFS audio, Telugu captions, 2K render & QA
 │   ├── 06_THREEJS_BLENDER_MASTERY.md    # Blender->Three.js mapping, GLSL shaders, GPU InstancedMesh weather & 1-line APIs
-│   └── 07_ZEROCUT_FLIGHT_AND_VIRAL_LOOPS.md # Zero-cut FPV infinite loops (CUTS: 0) & 50M-view open-loop/tricked-video playbook
+│   ├── 07_ZEROCUT_FLIGHT_AND_VIRAL_LOOPS.md # Zero-cut FPV infinite loops (CUTS: 0) & open-loop/tricked-video playbook
+│   └── 08_TELUGU_35S_CIRCULAR_HOOKS_AND_PHYSICS.md # MANDATORY: 100% Telugu 35-40s Ending-First Question-Chain + Physics + 35-65mm Primes!
 ├── docs/                                # Verified 5-Try + Multi-Genre + Movie-Set visual proof stills
 └── engine/
     ├── index.ts                         # Single barrel export for the entire RaghuClips studio engine
-    ├── cinema/                          # BLENDER-LEVEL THREE.JS SHADERS, ATMOSPHERE, CAMERA DIRECTOR & MOTION
+    ├── cinema/                          # BLENDER-LEVEL SHADERS, PHYSICS, 35-65mm PRIMES, ATMOSPHERE & MOTION
+    │   ├── physicsEngine.ts             # Real Archimedes ship sinking, splash/bubble/debris FX, springs, rigid drops & crowd wave!
+    │   ├── cinemaLenses.ts              # Locked 35mm (38°) / 50mm (27°) / 65mm (21°) prime lenses + anti-zoom-pumping auditor!
     │   ├── cinemaMaterials.ts           # 2/3-band cel+Fresnel+spec, brushed metal, glass & GLSL fire/lava/hologram/aurora
-    │   ├── cinemaAtmosphere.ts          # 4-point cinema light rig, practical PointLight halos, sky dome & GPU InstancedMesh weather
-    │   ├── cameraDirector.ts            # 14 Hollywood shot types (Low-Angle, OTS, ECU, Vertigo, Crane, Dutch) + CameraTimeline
+    │   ├── cinemaAtmosphere.ts          # 4-point cinema light rig, 4096px frustum-fitted shadows, painted clouds & GPU weather
+    │   ├── cameraDirector.ts            # 14 Hollywood shot types + CameraTimeline
     │   ├── zeroCutFlight.ts             # ZERO-CUT continuous FPV spline flight + infinite seamless loop (CUTS: 0, LOOP: 0.0000!)
     │   ├── CinemaGrade.tsx              # DaVinci/Blender-style Remotion mood vignette & atmospheric bloom compositor overlay
     │   └── motionSystem.ts              # Catmull-Rom walkAlongPath/runAlongPath (0 foot-slide!), lookAtTarget & springDamp
@@ -51,6 +58,7 @@ RaghuClips/
     │   ├── propBuilders.ts              # 28 Sculptural Three.js Prop Builders (lathes, gears, neon, chandeliers, arches, vehicles)
     │   ├── propCatalog500.ts            # 500 PRECODED ANIMATED PROPS (10 categories × 50) + 1-line spawnProp(id) & searchProps()
     │   ├── locationLibrary.ts           # 20 PRECODED MOVIE-LEVEL 3D LOCATIONS + 1-line buildLocation(id)
+    │   ├── livingCrowd.ts               # 12-24+ watching, cheering, pointing & physics-shock-wave reacting spectators!
     │   ├── heroShip.ts                  # Parametric curved sailing ship hull (rails, stanchions, sails, rigging & wave float!)
     │   ├── sea.ts                       # GLSL animated painted ocean with buoyancy sea.height(), comma strokes & hull wakes
     │   ├── cloth.ts                     # Self-contained wind-billowing backlit cloth & striped sails
@@ -59,14 +67,16 @@ RaghuClips/
     │   ├── camera.ts                    # Flying 3D Catmull-Rom splineFly() + snapZoom, whipReveal, dollyMove, orbitArc, beatHold, kicks
     │   ├── vfx.ts                    # Self-contained 2D comic VFX (fire, explosion, muzzle flash, splinters, exclaim, speedlines)
     │   └── Captions.tsx              # Active word-by-word pop captions at 74% lower-third safe zone
-    ├── stories/                      # 25 VIRAL STORIES + AUTOMATED RETENTION ENGINE
+    ├── stories/                      # 100% TELUGU 35-40s CIRCULAR ENGINE + 25-STORY VIRAL BANK
+    │   ├── teluguViralEngine.ts      # 10 production-ready 35-40s Ending-First Circular Question-Chain Telugu stories + auditor!
     │   ├── STORY_BANK.md             # 25 original viral-ready story blueprints with hooks, sarcasm, analogies & callbacks
-    │   ├── storyBank25.ts            # 25 full typed 115-150w sarcastic scripts & 8-beat shot plans
+    │   ├── storyBank25.ts            # 25 full typed scripts & 8-beat shot plans
     │   ├── viralStoryEngine.ts       # Automated 0-100 viral retention auditor, open-loop & tricked-video framework
     │   ├── storyViralLoops.ts        # Seamless loop-bridges, swipe-killer hooks & background Easter eggs (25/25 PASS!)
     │   └── storyRegistry.ts          # Typed StoryBlueprint registry linking cast, coded props, moods & beats
-    ├── audio/                        # VOICE PREP, LIP-SYNC & -14.1 LUFS PHYSICAL AUDIO MASTERING
-    │   ├── prep_voice.py             # voice_raw.mp3 -> 48kHz trimmed voice.wav + faster_whisper words.json + 30fps voice_rms.json
+    ├── audio/                        # TELUGU TTS, VOICE PREP, LIP-SYNC & -14.1 LUFS MASTERING
+    │   ├── generate_telugu_voice.py  # Native Telugu voiceover (te-IN-MohanNeural/ShrutiNeural) + exact Telugu WordBoundary JSON!
+    │   ├── prep_voice.py             # voice_raw.mp3 -> 48kHz trimmed voice.wav + aligned Telugu words.json + 30fps voice_rms.json
     │   ├── extract_rms.py            # 30fps RMS amplitude extractor for lip-sync
     │   ├── instruments.py            # Physical-modeled strings, brass, snare, timpani (NEVER bare sine waves!)
     │   ├── sfx_gen.py                # Procedural cinema Foley (whooshes, thunder, splashes, impacts, gavel, crowd)
@@ -100,13 +110,13 @@ Every character in every episode MUST be constructed via `createCharacterRig(sty
 
 ---
 
-## 3. Mandatory 8-Step Global Episode Workflow
+## 3. Mandatory 8-Step Global Episode Workflow (100% Telugu · 35–40s · Physics · 35–65mm Primes)
 
-1. **Pick or Write an Original Story** (see `engine/stories/STORY_BANK.md`): Create working folder strictly inside `VIDEOS RENDER/VIDEOS RAW/<STORY_NAME>/`. Write `SCRIPT.md` (~55–75 s, 3.6–3.8 words/s, cold hook at `0.00 s`, sharp deadpan sarcasm, 3–8 word in-character quotes, everyday analogy, ironic twist ending).
-2. **Voice, Word Timings & Lip-Sync:** Generate `voice/voice_raw.mp3` and run `python RaghuClips/engine/audio/prep_voice.py <story>/voice/voice_raw.mp3` -> emits 48 kHz trimmed `voice.wav`, `words.json`, and 30 fps `voice_rms.json`.
-3. **Assemble Cast & Coded Props:** Spawn from 200 precoded cast (`spawnCast(id)`), 500 precoded animated props (`spawnProp(id)`), and 20 movie-level 4-plane locations (`buildLocation(id)`) with foreground lens frame, hero stage, detailed painted midground, layered horizon, `addGodRay`, and GPU weather/dust motes.
-4. **Choreograph 22–32 Shots (`camera.ts`):** Average `2.0–3.2 s` per shot combining `splineFly()` flying camera paths, `snapZoom()` punchlines (`2 f` before stressed words), `whipReveal()` visual irony pans/tilts, `dollyMove()`, `orbitArc()`, `beatHold()` living stops, and `applyKicks()`.
-5. **Run Mathematical Checkers FIRST (`checkers/`):** Verify `camera_check.ts` and `contacts.ts` both print **`OVERALL CHECKER RESULT: PASS`** before rendering!
-6. **Mandatory Visual Verification Loop:** Render 6–10 key stills across all sets & moods, visually inspect EVERY still, fix any framing/lighting/clipping flaws, and loop until spotless.
-7. **Master Audio & Full 2K Render:** Build `audio/build_audio.py` using `instruments.py` + `sfx_gen.py` + `dsp.py` (`-14.1 LUFS`, `<= -1.0 dBFS`, `0` silences). Render exact 2K (`1440x2560`, scale `4/3`) frames via `render_frames.mjs`, encode & mux with `ffmpeg` (`libx264 -crf 16`, AAC 192k), and pass `short_qa.py` (`0` black, `0` white, `0` frozen spans).
-8. **Approval Gate:** Keep `final/final.mp4` inside `VIDEOS RENDER/VIDEOS RAW/<STORY_NAME>/`. Move to `VIDEOS RENDER/OUTPUTS VIDEOS ONLY/` **ONLY after explicit user `"ready"` confirmation**, using a filename with title + `#` hashtags in `<= 100` characters total.
+1. **Pick or Write a 35–40s 100% Telugu Circular Question-Chain Story** (`engine/stories/teluguViralEngine.ts` + `references/08_TELUGU_35S_CIRCULAR_HOOKS_AND_PHYSICS.md`): Create working folder strictly inside `VIDEOS RENDER/VIDEOS RAW/<STORY_NAME>/`. Write `script_te.txt` (85–110 natural spoken Telugu words = **35–40s MAX**): **Beat 1** shows the shocking **ENDING FIRST at `0.0s`** + opens `Q1` → **Beats 2–4** answer every question *as the next sharper question* making viewers doubt themselves → **Beat 5** twists expectation & returns to the **EXACT opening shot** with a half-sentence Telugu loop-bridge! Pass `auditTeluguCircularStory()`.
+2. **Native Telugu Voiceover, Exact Word Timings & Lip-Sync:** Run `python RaghuClips/engine/audio/generate_telugu_voice.py <story> <story>/script_te.txt te-IN-MohanNeural +8%` then `python RaghuClips/engine/audio/prep_voice.py <story> <story>/render/src/<story> --lang te` -> emits trimmed 48 kHz `voice.wav`, exact Telugu Unicode `words.json`, and 30 fps `voice_rms.json`.
+3. **Assemble Physics World, Cast & Living Crowds:** Spawn from 200 precoded cast (`spawnCast`), 500 precoded animated props (`spawnProp`), 20 movie sets (`buildLocation`), **`12–24+` watching/reacting spectators (`createLivingCrowd`)**, and real deterministic physics (`simulateShipSinking`, `createSinkingFX`, `simulateRigidDrop`, `evalSpring`).
+4. **Choreograph Locked `35mm / 50mm / 65mm` Cinema Prime Cameras (`cinemaLenses.ts`):** Lock ONE cinema prime lens per shot (`35mm = 38°`, `50mm = 27°`, `65mm = 21°`) using `primeDolly()`, `primeOrbit()`, and `primeSteadicam()`. **NEVER zoom in and out unnecessarily during a shot!** Move physically on smooth rails with comfortable headroom and crisp focus.
+5. **Run Mathematical Checkers FIRST (`checkers/`):** Verify `checkCamera({ limits: { maxShotFovDrift: 2.5, maxFov: 44 } })`, `auditLensDiscipline()`, and `contacts.ts` all print **`PASS`** before rendering!
+6. **Mandatory Visual Verification Loop:** Render 6–8 key stills across all sets & prime lenses, visually inspect EVERY still (confirm Telugu captions have zero broken ottulu/gunintalu, crowds are visible & alive, framing has generous margins), and loop until spotless.
+7. **Master Clean Audio & Full 2K Render:** Mix crisp Telugu voice + realistic physics Foley SFX (`dsp.py` -> `-14.1 LUFS`, `≤ -1.0 dBFS`, music OFF by default unless requested). Render exact 2K (`1440×2560`, 30fps, `1,050–1,200` frames) via `render_frames.mjs`, encode H.264 + AAC 192k, and pass `short_qa.py`.
+8. **Approval Gate:** Keep `final/final.mp4` inside `VIDEOS RENDER/VIDEOS RAW/<STORY_NAME>/`. Move to `VIDEOS RENDER/OUTPUTS VIDEOS ONLY/` **ONLY after explicit user `"ready"` confirmation**, using a Telugu title + `#` hashtags filename in `<= 100` characters total.

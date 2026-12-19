@@ -1,9 +1,10 @@
 # Reference 01 — Script, Hook, Sarcasm & Storytelling Laws (`RaghuClips`)
 
-> **Measured Viral Benchmark (34 Top-Performing 500K–36M View Shorts):**
-> - **Total Runtime:** `55 – 75 seconds` (~`210 – 280 words`)
-> - **Speech Rate:** `3.60 – 3.85 words/sec` (crisp, zero dead air, first spoken word at **`0.00 s`**)
-> - **Tone:** Sharp, conversational, deadpan sarcasm — NEVER Wikipedia-dry, NEVER screaming YouTube hype!
+> **MANDATORY GLOBAL UPDATE (See `08_TELUGU_35S_CIRCULAR_HOOKS_AND_PHYSICS.md` for full A–Z rules!):**
+> - **Language:** **100% TELUGU ONLY (`తెలుగు`)** — natural spoken conversational Telugu!
+> - **Strict Max Duration:** **`35 – 40 seconds MAX`** (`~85 – 110 spoken Telugu words`, `1,050 – 1,200 frames @ 30 fps`).
+> - **Ending-First Circular Twist:** Show the **shocking ending at `0.0s`** → rewind & continue → **twist viewer expectation** → land **right back on the exact opening shot** with a half-sentence Telugu loop-bridge (`"అందుకే ఆ రోజు..."`).
+> - **Nested Question-Chain Ladder:** Answer every open loop **AS ANOTHER QUESTION** that makes viewers question *themselves*! Pass `auditTeluguCircularStory()` (`stories/teluguViralEngine.ts`).
 
 ---
 

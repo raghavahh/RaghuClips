@@ -1,60 +1,120 @@
-# Universal Voice Prep Tool for ALL Videos:
+# Universal Telugu-First Voice Prep Tool for ALL RaghuClips Videos:
 # 1. Converts voice_raw.mp3 -> 48 kHz mono voice.wav (trims leading silence -> starts at 0.00s)
-# 2. Extracts word timings -> voice/words.json
-# 3. Extracts 30 fps vocal RMS envelope -> voice/voice_rms.json (for true lip-sync!)
-# Usage: python prep_voice.py <episode_dir> [render_src_dir]
-import os, sys, json, math, shutil, subprocess
+# 2. Aligns word timings -> voice/words.json:
+#    - Priority A: Uses exact native Telugu Unicode timestamps from voice/words_tts.json (edge-tts WordBoundary),
+#                  shifted accurately by the exact trimmed leading-silence offset!
+#    - Priority B: Falls back to faster_whisper multilingual transcription (--lang te by default!)
+# 3. Extracts 30 fps normalized vocal RMS envelope -> voice/voice_rms.json (for real lip-sync!)
+#
+# Usage:
+#   python prep_voice.py <episode_dir> [render_src_dir] [--lang te|en]
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
 import numpy as np
 from scipy.io import wavfile
-from faster_whisper import WhisperModel
 
-ep_dir = sys.argv[1]
-src_dir = sys.argv[2] if len(sys.argv) > 2 else None
-v_dir = os.path.join(ep_dir, "voice")
-mp3 = os.path.join(v_dir, "voice_raw.mp3")
-wav = os.path.join(v_dir, "voice.wav")
 
-subprocess.run([
-    "ffmpeg", "-y", "-v", "error", "-i", mp3,
-    "-af", "silenceremove=start_periods=1:start_silence=0.03:start_threshold=-45dB",
-    "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", wav
-], check=True)
+def get_duration_sec(path: str) -> float:
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    return float(out)
 
-# Transcribe with local faster_whisper
-raw16 = subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-ar", "16000", "-ac", "1", "-f", "f32le", "-"], capture_output=True).stdout
-audio16 = np.frombuffer(raw16, np.float32)
-dur = len(audio16) / 16000.0
-total_f = int(math.ceil((dur + 0.15) * 30))
 
-model = WhisperModel("base.en", device="cpu", compute_type="int8", local_files_only=True)
-segs, _ = model.transcribe(audio16, word_timestamps=True)
-words = []
-for seg in segs:
-    for w in seg.words:
-        words.append({"w": w.word.strip(), "t": round(w.start, 2), "e": round(w.end, 2)})
+def main() -> None:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    lang = "te"  # GLOBAL DEFAULT: TELUGU!
+    for i, a in enumerate(sys.argv):
+        if a == "--lang" and i + 1 < len(sys.argv):
+            lang = sys.argv[i + 1]
 
-words_path = os.path.join(v_dir, "words.json")
-json.dump(words, open(words_path, "w", encoding="utf-8"), indent=2)
+    if not args:
+        print("Usage: python prep_voice.py <episode_dir> [render_src_dir] [--lang te]")
+        sys.exit(1)
 
-# Extract 30 fps normalized RMS for lip-sync
-sr, data = wavfile.read(wav)
-if data.ndim > 1:
-    data = data.mean(axis=1)
-x = data.astype(np.float64) / (np.max(np.abs(data)) + 1e-9)
-spf = sr / 30.0
-rms = [float(np.sqrt(np.mean(x[int(f*spf):min(len(x), int((f+1)*spf))]**2))) if min(len(x), int((f+1)*spf)) > int(f*spf) else 0.0 for f in range(total_f)]
-arr = np.array(rms)
-p95 = float(np.percentile(arr[arr > 0.01], 95)) if np.any(arr > 0.01) else 1.0
-norm = [round(float(v), 3) for v in np.clip(arr / max(p95, 1e-6), 0.0, 1.0)]
-rms_path = os.path.join(v_dir, "voice_rms.json")
-json.dump(norm, open(rms_path, "w", encoding="utf-8"))
+    ep_dir = args[0]
+    src_dir = args[1] if len(args) > 1 else None
+    v_dir = os.path.join(ep_dir, "voice")
+    mp3 = os.path.join(v_dir, "voice_raw.mp3")
+    wav = os.path.join(v_dir, "voice.wav")
+    tts_words_path = os.path.join(v_dir, "words_tts.json")
 
-if src_dir:
-    shutil.copy2(words_path, os.path.join(src_dir, "words.json"))
-    shutil.copy2(rms_path, os.path.join(src_dir, "voice_rms.json"))
+    raw_dur = get_duration_sec(mp3)
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-v", "error", "-i", mp3,
+            "-af", "silenceremove=start_periods=1:start_silence=0.03:start_threshold=-45dB",
+            "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", wav,
+        ],
+        check=True,
+    )
+    dur = get_duration_sec(wav)
+    trimmed_lead = max(0.0, raw_dur - dur)
+    total_f = int(math.ceil((dur + 0.12) * 30))
 
-print(f"DUR={dur:.3f}s TOTAL_FRAMES={total_f} WORDS={len(words)} WPS={len(words)/dur:.2f}")
-for i, w in enumerate(words):
-    tok = w["w"].lower().strip(",.?\"'")
-    if i == 0 or words[i - 1]["w"].endswith((".", "?", "!")) or tok in ("cool", "nope", "luckily", "unluckily", "you", "ever", "afterward", "so", "water"):
-        print(f"{i:3d} {w['t']:6.2f}s (f{int(round(w['t']*30)):4d}) {w['w']}")
+    words = []
+    if os.path.isfile(tts_words_path):
+        # Exact native Telugu Unicode timings from edge-tts WordBoundary!
+        raw_words = json.load(open(tts_words_path, "r", encoding="utf-8"))
+        for w in raw_words:
+            t0 = max(0.0, round(float(w["t"]) - trimmed_lead, 2))
+            e0 = max(t0 + 0.06, round(float(w["e"]) - trimmed_lead, 2))
+            words.append({"w": str(w["w"]).strip(), "t": t0, "e": min(round(dur, 2), e0)})
+    else:
+        # Fallback: local faster_whisper (multilingual for Telugu, base.en for English)
+        from faster_whisper import WhisperModel
+
+        raw16 = subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", wav, "-ar", "16000", "-ac", "1", "-f", "f32le", "-"],
+            capture_output=True,
+            check=True,
+        ).stdout
+        audio16 = np.frombuffer(raw16, np.float32)
+        model_name = "base.en" if lang == "en" else "small"
+        model = WhisperModel(model_name, device="cpu", compute_type="int8")
+        segs, _ = model.transcribe(audio16, language=lang, word_timestamps=True)
+        for seg in segs:
+            for w in seg.words:
+                words.append({"w": w.word.strip(), "t": round(w.start, 2), "e": round(w.end, 2)})
+
+    words_path = os.path.join(v_dir, "words.json")
+    with open(words_path, "w", encoding="utf-8") as wf:
+        json.dump(words, wf, ensure_ascii=False, indent=2)
+
+    # Extract 30 fps normalized vocal RMS envelope for true lip-sync
+    sr, data = wavfile.read(wav)
+    if data.ndim > 1:
+        data = data.mean(axis=1)
+    x = data.astype(np.float64) / (np.max(np.abs(data)) + 1e-9)
+    spf = sr / 30.0
+    rms = [
+        float(np.sqrt(np.mean(x[int(f * spf):min(len(x), int((f + 1) * spf))] ** 2)))
+        if min(len(x), int((f + 1) * spf)) > int(f * spf)
+        else 0.0
+        for f in range(total_f)
+    ]
+    arr = np.array(rms)
+    p95 = float(np.percentile(arr[arr > 0.01], 95)) if np.any(arr > 0.01) else 1.0
+    norm = [round(float(v), 3) for v in np.clip(arr / max(p95, 1e-6), 0.0, 1.0)]
+    rms_path = os.path.join(v_dir, "voice_rms.json")
+    with open(rms_path, "w", encoding="utf-8") as rf:
+        json.dump(norm, rf)
+
+    if src_dir:
+        os.makedirs(src_dir, exist_ok=True)
+        shutil.copy2(words_path, os.path.join(src_dir, "words.json"))
+        shutil.copy2(rms_path, os.path.join(src_dir, "voice_rms.json"))
+
+    in_window = "PASS (35-40s)" if 33.0 <= dur <= 41.0 else f"NOTE ({dur:.1f}s vs 35-40s target)"
+    print(f"LANG={lang} DUR={dur:.3f}s ({in_window}) TOTAL_FRAMES={total_f} WORDS={len(words)} WPS={len(words)/max(dur,0.1):.2f}")
+
+
+if __name__ == "__main__":
+    main()

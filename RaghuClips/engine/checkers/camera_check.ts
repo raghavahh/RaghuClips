@@ -17,7 +17,7 @@
 export type V3 = [number, number, number];
 export type CamFrame = { pos: V3; target: V3; fov: number; roll?: number };
 export type CameraLimits = { maxCuts: number; jumpMetres: number; jumpDegrees: number; stillPx: number; maxStillPct: number; maxRoll: number; maxRollStep: number; maxFov: number;
-  wideFov?: [number, number]; minWidePct?: number; loop?: boolean };
+  maxShotFovDrift?: number; wideFov?: [number, number]; minWidePct?: number; loop?: boolean };
 export type CameraSpec = {
   /** number of frames (the path is sampled at 0 … frames) */ frames: number;
   /** output height in px (motion is measured in px of this height) */ height?: number;
@@ -69,9 +69,18 @@ export function checkCamera(spec: CameraSpec): { lines: string[]; pass: boolean 
   let rMax = 0, dMax = 0, dF = 0; for (let F = 0; F < N; F++) { const r = T[F].roll ?? 0; rMax = Math.max(rMax, Math.abs(r)); if (F && !jumps.includes(F)) { const d = Math.abs(r - (T[F - 1].roll ?? 0)); if (d > dMax) { dMax = d; dF = F; } } }
   line(`ROLL: max ${n1(rMax)}° (≤ ${L.maxRoll}) · fastest change ${dMax.toFixed(2)}°/f at f${dF} (≤ ${L.maxRollStep})`, rMax <= L.maxRoll && dMax <= L.maxRollStep);
 
-  // ---- field of view ----
+  // ---- field of view & cinema prime lens discipline (ban reckless zoom-pumping!) ----
   const fovMax = Math.max(...T.slice(0, N).map((t) => t.fov)), fovMin = Math.min(...T.slice(0, N).map((t) => t.fov));
   line(`FIELD: ${n1(fovMin)}°-${n1(fovMax)}° vertical (limit ${L.maxFov})`, fovMax <= L.maxFov + 0.01);
+  if (L.maxShotFovDrift !== undefined) {
+    let sMin = T[0].fov, sMax = T[0].fov, worstDrift = 0;
+    for (let F = 1; F < N; F++) {
+      if (jumps.includes(F) || inSweep(F)) { sMin = T[F].fov; sMax = T[F].fov; continue; }
+      sMin = Math.min(sMin, T[F].fov); sMax = Math.max(sMax, T[F].fov);
+      worstDrift = Math.max(worstDrift, sMax - sMin);
+    }
+    line(`PRIME LENS LOCK: max intra-shot FOV drift ${worstDrift.toFixed(2)}° (≤ ${L.maxShotFovDrift}° — no zoom pumping)`, worstDrift <= L.maxShotFovDrift + 0.01);
+  }
   if (L.wideFov && L.minWidePct !== undefined) { const [a, b] = L.wideFov, w = (100 * T.slice(0, N).filter((t) => t.fov >= a && t.fov <= b).length) / N;
     line(`WIDE: ${n1(w)} % of frames with a ${a}-${b}° lens (goal ≥ ${L.minWidePct} %)`, w >= L.minWidePct); }
 

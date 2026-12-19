@@ -22,6 +22,9 @@ import {
   shotWhipPanCut,
 } from "../cinema/cameraDirector";
 import { runAlongPath, walkAlongPath } from "../cinema/motionSystem";
+import { auditLensDiscipline, CINEMA_PRIMES, primeDistanceForHeight, primeDolly, primeOrbit } from "../cinema/cinemaLenses";
+import { crowdReactionAt, evalSpring, simulateRigidDrop, simulateShipSinking } from "../cinema/physicsEngine";
+import { auditAllTeluguStories, TELUGU_VIRAL_STORIES } from "../stories/teluguViralEngine";
 import { POSE_NAMES, poseCheerVictory, poseFacepalm, poseGavelSlam, poseJump, poseRun, poseSneak, poseSwordSwing } from "../rig/actingLibrary";
 import { CAST_200, CAST_COUNT, CAST_IDS, listCastByGenre } from "../rig/castRoster200";
 import { buildSkeletonNodes, DEFAULT_DIMS } from "../rig/skeletonNodes";
@@ -134,10 +137,35 @@ assert(viralSummary.passed === 25, `Viral script audit failed (${viralSummary.pa
 const zeroCutCheck = checkCamera(ZERO_CUT_FLIGHT.checkSpec);
 assert(zeroCutCheck.pass, `Zero-cut loop check failed:\n${zeroCutCheck.lines.join("\n")}`);
 
+// 7. Verify 100% Telugu 35-40s Circular Question-Chain Stories + Physics Engine + 35mm-65mm Prime Lenses!
+const teAudit = auditAllTeluguStories();
+assert(teAudit.allPass, `Telugu circular story audit failed: ${JSON.stringify(teAudit.results.filter((r) => !r.pass))}`);
+const ship0 = simulateShipSinking(0.2, { gustTime: 1.5, floodTime: 3.0 });
+const shipSink = simulateShipSinking(6.0, { gustTime: 1.5, floodTime: 3.0 });
+assert(shipSink.heelRad > ship0.heelRad + 0.3 && shipSink.y < -0.5, "Hydrostatic ship sinking physics failed to heel & sink");
+assert(Math.abs(evalSpring(2.0, 0, 1, 0, 10, 0.8) - 1) < 0.02, "Spring damper did not converge");
+const drop = simulateRigidDrop(1.0, [0, 2, 0], [1, 0, 0], [2, 1, 0]);
+assert(drop.pos[1] >= 0.17 && Number.isFinite(drop.pos[0]), "Rigid body drop invalid");
+const rxLate = crowdReactionAt(3.0, 1.5, 4.0, 0.2);
+assert(rxLate.shock01 > 0.8, "Crowd reaction wave did not trigger");
+
+const primeDist50 = primeDistanceForHeight("50mm", 1.85, 0.55);
+assert(primeDist50 > 5.5 && primeDist50 < 9.5, `50mm prime distance out of natural range: ${primeDist50}`);
+const primeAudit = auditLensDiscipline(
+  120,
+  (f) => (f < 60 ? primeDolly("35mm", [6, 3, 10], [4, 2.8, 9], [0, 2, 0], [0, 2, 0], f, 60).fov : primeOrbit("50mm", [0, 1.6, 0], 6.4, -20, 20, 2.0, 2.1, f - 60, 60).fov),
+  [60],
+  { maxShotFovDrift: 0.5 }
+);
+assert(primeAudit.pass, `Prime lens discipline failed: ${primeAudit.summary}`);
+
 console.log(`=== RAGHUCLIPS MASTER STUDIO AUDIT ===`);
 console.log(`PRECODED PROPS:     ${PROP_COUNT} (10 categories × 50) -> PASS`);
 console.log(`PRECODED CAST:      ${CAST_COUNT} (10 genres × 20) -> PASS`);
 console.log(`PRECODED LOCATIONS: ${LOCATION_COUNT} (4-plane movie sets) -> PASS`);
+console.log(`TELUGU 35-40s BANK: ${TELUGU_VIRAL_STORIES.length}/${TELUGU_VIRAL_STORIES.length} Circular Question-Chain Telugu scripts (avg ${teAudit.avgScore}/100) -> PASS`);
+console.log(`PHYSICS ENGINE:     Hydrostatic sinking (heel=${shipSink.heelRad.toFixed(2)}rad, y=${shipSink.y.toFixed(2)}m) + Springs + RigidDrop + CrowdWave -> PASS`);
+console.log(`CINEMA PRIMES:      35mm(${CINEMA_PRIMES["35mm"].fovDeg}°) / 50mm(${CINEMA_PRIMES["50mm"].fovDeg}°) / 65mm(${CINEMA_PRIMES["65mm"].fovDeg}°) · ${primeAudit.summary}`);
 console.log(`VIRAL STORIES:      ${STORY_COUNT} full scripts + 25/25 viral audit (avg ${viralSummary.avgScore}/100) -> PASS`);
 console.log(`ZERO-CUT FLIGHT:    CUTS 0/0 + LOOP gap 0.0000 + STILL 0.0% -> PASS`);
 console.log(`HOLLYWOOD CAMERAS:  ${CAMERA_SHOT_TYPES.length} shot types + CameraTimeline checkCamera -> PASS`);
