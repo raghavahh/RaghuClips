@@ -37,6 +37,7 @@ export * from "./world/props";
 export * from "./world/propBuilders";
 export * from "./world/propCatalog500";
 export * from "./world/locationLibrary";
+export * from "./world/heroShip";
 export * from "./world/sea";
 export * from "./world/cloth";
 export * from "./world/rope";

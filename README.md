@@ -13,6 +13,16 @@ A complete, self-contained **single-folder AI Skill & Pure Three.js + Remotion +
 
 ---
 
+## Flagship Head-to-Head Hero Ship Benchmark (`NeutralToneMapping` · `4096px` Frustum-Fitted Shadows · Painted Cumulus Clouds · Curved Parametric Hull)
+
+Fuses every world-craft breakthrough (true `NeutralToneMapping` color vibrancy, `4096×4096` camera-frustum-fitted shadows, Gaussian contact shadows, 5-octave procedural FBM painted cumulus clouds, and parametric curved wooden hull with rails, stanchions, ratlines & wave float) with RaghuClips' **3-Layer Sculpted 2.5D Node Rig**:
+
+| Flagship Curved Hero Ship (`benchmark_hero_ship.jpg`) | Low-Angle Royal Throne (`cinema_throne.jpg`) | Over-The-Shoulder Noir (`cinema_noir.jpg`) | Diagonal Samurai Duel (`cinema_samurai.jpg`) | Orbital Space Station (`cinema_space.jpg`) | 27° Telephoto ECU (`cinema_ecu.jpg`) |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| ![Flagship Curved Hero Ship](RaghuClips/docs/benchmark_hero_ship.jpg) | ![Low-Angle Royal Throne](RaghuClips/docs/cinema_throne.jpg) | ![OTS Midnight Noir](RaghuClips/docs/cinema_noir.jpg) | ![Diagonal Samurai Duel](RaghuClips/docs/cinema_samurai.jpg) | ![Low-Angle Space Station](RaghuClips/docs/cinema_space.jpg) | ![Telephoto ECU Punchline](RaghuClips/docs/cinema_ecu.jpg) |
+
+---
+
 ## 3-Try Zero-Cut Continuous Flying Camera & Infinite Loop Evolution (`CUTS: 0/0` · `LOOP: 0.0000`)
 
 Every single try was rendered across a 6-panel continuous flight strip (`f0, f36, f72, f108, f144, f180` — proving `f0 === f180` pixel-identically!), verified via `checkCamera({ maxCuts: 0, loop: true })`, visually critiqued, and upgraded:

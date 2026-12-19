@@ -208,29 +208,119 @@ export type CinemaLightRig = {
   fill: THREE.DirectionalLight;
   rim: THREE.DirectionalLight;
   applyMood: (mood: MoodPalette, focus: THREE.Vector3, sunDir: THREE.Vector3) => void;
+  /** Frustum-fits the 4096px shadow box directly to what `cam` sees, snapped to exact texels (zero shadow shimmer!) */
+  fitShadowToCam: (cam: THREE.PerspectiveCamera, sunDir: THREE.Vector3, far?: number, ceiling?: number) => void;
 };
 
-/** Blender-Style 4-Point Cinema Lighting Rig (Key Shadow Sun + Hemisphere Sky/Ground + Cool Fill + Warm Rim) */
-export function createCinemaLightRig(shadowMapSize = 2048): CinemaLightRig {
+let _blobTex: THREE.CanvasTexture | null = null;
+function getContactBlobTex(): THREE.CanvasTexture {
+  if (_blobTex) return _blobTex;
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#000000";
+  g.fillRect(0, 0, 128, 128);
+  const gr = g.createRadialGradient(64, 64, 2, 64, 64, 60);
+  gr.addColorStop(0.0, "#e8e8e8");
+  gr.addColorStop(0.32, "#787878");
+  gr.addColorStop(0.68, "#1e1e1e");
+  gr.addColorStop(1.0, "#000000");
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 128, 128);
+  _blobTex = new THREE.CanvasTexture(c);
+  return _blobTex;
+}
+
+/** Soft bluish-plum painted ground contact shadow pool (grounds every character & prop so NOTHING ever floats!) */
+export function addContactShadow(
+  parent: THREE.Object3D,
+  x: number,
+  y: number,
+  z: number,
+  rx = 0.42,
+  rz = 0.34,
+  opacity = 0.52,
+  colorHex = "#241e38"
+): THREE.Mesh {
+  const mat = new THREE.MeshBasicMaterial({
+    color: colorHex,
+    alphaMap: getContactBlobTex(),
+    transparent: true,
+    opacity,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(rx * 2, rz * 2), mat);
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(x, y + 0.008, z);
+  m.userData.noInk = true;
+  parent.add(m);
+  return m;
+}
+
+/** Blender-Style 4-Point Cinema Lighting Rig (4096px Frustum-Fitted Sun + Sky Bounce + Cool Fill + Warm Rim) */
+export function createCinemaLightRig(shadowMapSize = 4096): CinemaLightRig {
   const group = new THREE.Group();
-  const hemi = new THREE.HemisphereLight("#d8ecff", "#b8906c", 1.15);
-  const sun = new THREE.DirectionalLight("#fff2d6", 2.1);
+  const hemi = new THREE.HemisphereLight("#c8e2ff", "#b8906c", 0.92);
+  const sun = new THREE.DirectionalLight("#ffe6be", 2.65);
   sun.castShadow = true;
   sun.shadow.mapSize.set(shadowMapSize, shadowMapSize);
+  sun.shadow.radius = 1.6;
   const d = 18;
   sun.shadow.camera.left = -d;
   sun.shadow.camera.right = d;
   sun.shadow.camera.top = d;
   sun.shadow.camera.bottom = -d;
-  sun.shadow.bias = -0.0005;
+  sun.shadow.bias = -0.00018;
+  sun.shadow.normalBias = 0.02;
 
-  const fill = new THREE.DirectionalLight("#98ccff", 0.72);
+  const fill = new THREE.DirectionalLight("#8ec4ff", 0.68);
   fill.position.set(-14, 10, 14);
 
-  const rim = new THREE.DirectionalLight("#ffd892", 0.88);
+  const rim = new THREE.DirectionalLight("#ffd892", 0.92);
   rim.position.set(10, 12, -16);
 
   group.add(hemi, sun, sun.target, fill, rim);
+
+  const tmp = new THREE.Vector3();
+  const fitShadowToCam = (cam: THREE.PerspectiveCamera, sunDir: THREE.Vector3, far = 34, ceiling = 14) => {
+    cam.updateMatrixWorld();
+    const ez = sunDir.clone().normalize();
+    const ex = new THREE.Vector3(0, 1, 0).cross(ez);
+    if (ex.lengthSq() < 1e-4) ex.set(1, 0, 0);
+    ex.normalize();
+    const ey = ez.clone().cross(ex).normalize();
+    const tanH = Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2);
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const sx of [-1, 1]) {
+      for (const sy of [-1, 1]) {
+        for (let i = 0; i <= 5; i++) {
+          const dist = Math.max(cam.near, 0.25) + (far - 0.25) * Math.pow(i / 5, 1.5);
+          tmp.set(sx * tanH * cam.aspect * dist, sy * tanH * dist, -dist).applyMatrix4(cam.matrixWorld);
+          for (const yy of [THREE.MathUtils.clamp(tmp.y, -0.5, ceiling), 0]) {
+            const qx = tmp.x * ex.x + yy * ex.y + tmp.z * ex.z;
+            const qy = tmp.x * ey.x + yy * ey.y + tmp.z * ey.z;
+            x0 = Math.min(x0, qx); x1 = Math.max(x1, qx);
+            y0 = Math.min(y0, qy); y1 = Math.max(y1, qy);
+          }
+        }
+      }
+    }
+    const hx = Math.max(4, Math.ceil(((x1 - x0) / 2 + 1.5) * 2) / 2);
+    const hy = Math.max(4, Math.ceil(((y1 - y0) / 2 + 1.5) * 2) / 2);
+    const tx = (2 * hx) / shadowMapSize, ty = (2 * hy) / shadowMapSize;
+    const cx = Math.round((x0 + x1) / 2 / tx) * tx;
+    const cy = Math.round((y0 + y1) / 2 / ty) * ty;
+    const focus = new THREE.Vector3().addScaledVector(ex, cx).addScaledVector(ey, cy);
+    sun.target.position.copy(focus);
+    sun.position.copy(focus).addScaledVector(ez, 140);
+    const sc = sun.shadow.camera;
+    sc.left = -hx; sc.right = hx; sc.top = hy; sc.bottom = -hy; sc.near = 40; sc.far = 260;
+    sc.updateProjectionMatrix();
+    sun.target.updateMatrixWorld();
+    sun.updateMatrixWorld();
+  };
 
   return {
     group,
@@ -243,12 +333,13 @@ export function createCinemaLightRig(shadowMapSize = 2048): CinemaLightRig {
       sun.target.position.copy(focus);
       sun.target.updateMatrixWorld();
       sun.color.set(m.sunCol);
-      sun.intensity = m.sunIntensity * 0.84;
+      sun.intensity = m.sunIntensity * 0.96;
       hemi.color.set(m.fillSky);
       hemi.groundColor.set(m.fillGround);
-      hemi.intensity = m.fillIntensity * 1.48;
+      hemi.intensity = m.fillIntensity * 1.15;
       rim.color.set(m.rimCol);
     },
+    fitShadowToCam,
   };
 }
 
@@ -256,20 +347,44 @@ const SKY_VERT = `varying vec3 vDir; void main(){ vDir=normalize(position); gl_P
 const SKY_FRAG = `
 varying vec3 vDir;
 uniform vec3 uZenith, uMid, uHorizon, uSunDir, uSunCol;
+uniform float uClouds;
+float hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float ns(vec2 p){
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hs(i), hs(i + vec2(1.0, 0.0)), f.x), mix(hs(i + vec2(0.0, 1.0)), hs(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+float fbm(vec2 p){
+  float v = 0.0, a = 0.5;
+  for (int i = 0; i < 5; i++) { v += a * ns(p); p *= 2.03; a *= 0.5; }
+  return v;
+}
 void main(){
-  float h = clamp(vDir.y, -0.25, 1.0);
+  vec3 d = normalize(vDir);
+  float h = clamp(d.y, -0.25, 1.0);
   vec3 c = h > 0.0
     ? mix(mix(uHorizon, uMid, smoothstep(0.0, 0.28, h)), uZenith, smoothstep(0.22, 0.82, h))
     : mix(uHorizon, uMid * 0.45, smoothstep(0.0, -0.25, h));
-  float sd = max(dot(normalize(vDir), normalize(uSunDir)), 0.0);
-  c += uSunCol * (pow(sd, 16.0) * 0.35 + smoothstep(0.9965, 0.9992, sd) * 1.1);
+  float sd = max(dot(d, normalize(uSunDir)), 0.0);
+  // 5-Octave Hand-Painted Cumulus Clouds with cool blue-grey bases & golden sun-gilded tops!
+  if (uClouds > 0.01 && d.y > 0.0) {
+    vec2 uv = d.xz / max(d.y + 0.14, 0.06) * 1.25;
+    float n = fbm(uv * 0.85 + vec2(3.1, 1.7));
+    float mask = smoothstep(0.50, 0.72, n) * smoothstep(0.0, 0.13, d.y);
+    float topLit = smoothstep(0.52, 0.84, fbm(uv * 1.65 + vec2(4.0, 2.2)));
+    vec3 cloudBase = mix(uMid * 0.72, vec3(0.76, 0.80, 0.90), 0.55);
+    vec3 cloudTop = mix(vec3(1.02, 0.99, 0.95), uSunCol, 0.25);
+    vec3 cloud = mix(cloudBase, cloudTop, topLit) + uSunCol * pow(sd, 6.0) * 0.52;
+    c = mix(c, cloud, mask * 0.86 * uClouds);
+  }
+  c += uSunCol * (pow(sd, 12.0) * 0.42 + pow(sd, 48.0) * 0.65 + smoothstep(0.9968, 0.9994, sd) * 1.35);
   gl_FragColor = vec4(c, 1.0);
 }`;
 
-/** Procedural Multi-Stop Atmospheric Sky Dome with Sun Disc & Horizon Haze */
+/** Procedural Multi-Stop Painted Sky Dome with 5-Octave FBM Cumulus Clouds & Golden Sun Halo */
 export function createCinemaSkyDome(): {
   mesh: THREE.Mesh;
-  applyMood: (m: MoodPalette, sunDir: THREE.Vector3) => void;
+  applyMood: (m: MoodPalette, sunDir: THREE.Vector3, clouds?: number) => void;
 } {
   const mat = new THREE.ShaderMaterial({
     vertexShader: SKY_VERT,
@@ -283,6 +398,7 @@ export function createCinemaSkyDome(): {
       uHorizon: { value: new THREE.Color("#f2e3c8") },
       uSunDir: { value: new THREE.Vector3(0.4, 0.5, -0.7).normalize() },
       uSunCol: { value: new THREE.Color("#fff2d6") },
+      uClouds: { value: 1.0 },
     },
   });
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(480, 32, 20), mat);
@@ -290,12 +406,13 @@ export function createCinemaSkyDome(): {
 
   return {
     mesh,
-    applyMood: (m, sunDir) => {
+    applyMood: (m, sunDir, clouds) => {
       mat.uniforms.uZenith.value.set(m.skyZenith);
       mat.uniforms.uMid.value.set(m.skyMid);
       mat.uniforms.uHorizon.value.set(m.skyHorizon);
       mat.uniforms.uSunDir.value.copy(sunDir);
       mat.uniforms.uSunCol.value.set(m.sunCol);
+      mat.uniforms.uClouds.value = clouds ?? (m.id === "noirMidnight" ? 0.25 : 1.0);
     },
   };
 }

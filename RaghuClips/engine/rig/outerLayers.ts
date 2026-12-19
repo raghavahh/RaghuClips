@@ -71,9 +71,11 @@ export type CharacterStyle = {
   build?: "hero" | "broad" | "slim";
 };
 
-/** Graphic-Novel Two-Tone Cel Material with Crisp Shadow Split + Luminous Rim Highlight! */
+/** Hand-Painted Brush-Wobble Graphic-Novel Cel Material:
+ *  - Soft brush-stroke shadow wobble along the terminator (never flat plastic!)
+ *  - Warm sunlit side vs. cool lavender-indigo shadow split + luminous Fresnel rim + painted sheen patch! */
 export function makeCelMat(color: string, rimHex = "#ffe6a8", rimPower = 2.2, rimStrength = 0.52): THREE.MeshToonMaterial {
-  const data = new Uint8Array([152, 152, 170, 255, 255, 255, 255, 255]);
+  const data = new Uint8Array([146, 144, 168, 255, 255, 252, 246, 255]);
   const grad = new THREE.DataTexture(data, 2, 1);
   grad.minFilter = THREE.NearestFilter;
   grad.magFilter = THREE.NearestFilter;
@@ -90,13 +92,26 @@ export function makeCelMat(color: string, rimHex = "#ffe6a8", rimPower = 2.2, ri
       sh.fragmentShader.replace(
         "#include <dithering_fragment>",
         `{
-          float fres = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), uRimPow);
-          gl_FragColor.rgb += uRimCol * smoothstep(0.42, 0.70, fres) * uRimStr;
+          vec3 n = normalize(vNormal);
+          vec3 v = normalize(vViewPosition);
+          vec3 keyL = normalize(vec3(0.45, 0.68, 0.58));
+          // Silky-smooth painterly warm-to-cool shift & subtle brush-edge softening (ZERO face striping!)
+          float brush = 0.025 * sin(vNormal.x * 4.5 + vNormal.y * 3.5);
+          float nl = dot(n, keyL) + brush;
+          float paintTone = smoothstep(-0.25, 0.50, nl);
+          gl_FragColor.rgb *= mix(vec3(0.86, 0.87, 0.96), vec3(1.05, 1.02, 0.98), paintTone);
+          // Soft top-lit painterly highlight patch
+          vec3 h = normalize(v + keyL);
+          float sheen = smoothstep(0.88, 0.96, dot(n, h));
+          gl_FragColor.rgb += (gl_FragColor.rgb * 0.28 + vec3(0.10, 0.09, 0.07)) * sheen * 0.34;
+          // Crisp colored graphic-novel Fresnel rim light
+          float fres = pow(1.0 - abs(dot(n, v)), uRimPow);
+          gl_FragColor.rgb += uRimCol * smoothstep(0.42, 0.72, fres) * uRimStr;
         }
         #include <dithering_fragment>`
       );
   };
-  mat.customProgramCacheKey = () => `rc_cel2_${rimHex}`;
+  mat.customProgramCacheKey = () => `rc_paintcel3_${rimHex}`;
   return mat;
 }
 
@@ -152,7 +167,7 @@ const addMesh = (
   m.rotation.set(...rot);
   m.scale.set(...scale);
   m.castShadow = true;
-  m.receiveShadow = true;
+  m.receiveShadow = false; // Keeps cel-shaded 2.5D character faces & coats 100% silky-smooth (zero shadow acne!) while casting crisp 4096px shadows onto the ground!
   parent.add(m);
   return m;
 };

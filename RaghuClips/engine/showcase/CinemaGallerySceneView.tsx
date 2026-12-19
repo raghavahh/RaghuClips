@@ -31,7 +31,7 @@ export const CinemaGalleryView: React.FC = () => {
         width={width}
         height={height}
         shadows="percentage"
-        gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.08 }}
+        gl={{ antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.03 }}
         camera={{ fov: 40, near: 0.12, far: 700, position: [0, 2, 6.8] }}
       >
         <GalleryDriver frame={frame} />

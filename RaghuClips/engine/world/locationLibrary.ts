@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { addPracticalGlow, createWeatherSystem, WeatherHandle } from "../cinema/cinemaAtmosphere";
 import { makeAnimatedShaderMat, makeEmissiveMat, makeMetalMat, makeToonRimMat } from "../cinema/cinemaMaterials";
 import { SmoothBuilder } from "./builder";
+import { buildHeroShip } from "./heroShip";
 import { applyInkHull } from "./inkHull";
 import { paintedPlaster, paintedStone, paintedTile, paintedWood } from "./painted";
 import { MOODS, MoodId, SWATCH } from "./palette";
@@ -315,32 +316,30 @@ export function buildLocation(id: LocationId): LocationBuild {
     }
 
     case "royalGalleonDeck": {
-      name = "17th-Century Royal Warship Deck";
+      name = "17th-Century Parametric Curved Royal Galleon";
       mood = "editorialDay";
-      groundY = 2.48;
-      defaultCam = { pos: [-0.25, 3.92, 6.4], look: [0, 3.45, 0.8], fov: 44 };
+      groundY = 1.28;
+      defaultCam = { pos: [4.85, 2.95, 1.65], look: [1.15, 2.05, -0.55], fov: 46 };
       const sea = new Sea(c.group);
+      const ship = buildHeroShip();
+      c.group.add(ship.group);
       const mDay = MOODS.editorialDay;
-      c.updaters.push((t, _f, cam) => sea.update(t, cam, {
-        sun: new THREE.Vector3(...sunDir).normalize(), sunCol: new THREE.Color(mDay.sunCol),
-        near: mDay.seaNear, far: mDay.seaFar, crest: mDay.seaCrest,
-        sky: mDay.skyMid, horizon: mDay.skyHorizon, foam: mDay.seaFoam,
-        stroke: 0.9, sunGlint: 0.85, fog: mDay.fogCol, fogD: [mDay.fogNear, mDay.fogFar], warm: mDay.seaWarm,
-      }));
-      const deckW = paintedWood({ base: SWATCH.woodHoney, width: 0.22, len: 2.4, seed: 7 });
-      const bulwark = paintedWood({ base: SWATCH.woodCrimson, width: 0.2, len: 2.4, seed: 13 });
-      b.box(5.6, 2.4, 15.0, bulwark, 0, 1.2, 0.4, 0.14);
-      b.box(5.2, 0.18, 14.4, deckW, 0, 2.4, 0.4, 0.04);
-      for (const s of [-1, 1]) b.box(0.32, 1.08, 14.4, bulwark, s * 2.52, 2.94, 0.4, 0.05);
-      addHull(c.group, b, 0.018);
-      c.place("ship_wheel", [-1.7, 2.48, 2.8], 0.32);
-      c.place("ship_cannon", [1.55, 2.48, -0.6], 0);
-      c.place("rum_barrel", [1.75, 2.48, 2.0], 0);
-      c.place("cargo_crate", [-1.8, 2.48, 0.85], 0.2);
-      c.place("ship_lantern", [-2.2, 3.6, 2.2], 0, 0.9);
-      c.place("ship_lantern", [2.2, 3.6, 2.2], 0, 0.9);
-      c.place("royal_flag", [0, 2.48, -4.8], 0, 1.5);
-      c.weather("dust", { count: 90, area: [10, 5, 10], center: [0, 4.6, 0] });
+      c.updaters.push((t, f, cam) => {
+        const fl = sea.floatHull(0, 0, 0, ship.length, ship.beam, t);
+        ship.group.position.set(0, fl.y - 0.04, 0);
+        ship.group.rotation.set(fl.rx, 0, fl.rz, "YXZ");
+        const sDir = new THREE.Vector3(...sunDir).normalize();
+        const sCol = new THREE.Color(mDay.sunCol);
+        sea.foam = [{ a: [-ship.length / 2, 0], b: [ship.length * 0.46, 0], r: ship.beam * 0.44, k: 1 }];
+        sea.update(t, cam, {
+          sun: sDir, sunCol: sCol,
+          near: mDay.seaNear, far: mDay.seaFar, crest: mDay.seaCrest,
+          sky: mDay.skyMid, horizon: mDay.skyHorizon, foam: mDay.seaFoam,
+          stroke: 0.9, sunGlint: 0.85, fog: mDay.fogCol, fogD: [mDay.fogNear, mDay.fogFar], warm: mDay.seaWarm,
+        });
+        ship.update(t, f, sDir, sCol, cam);
+      });
+      c.weather("dust", { count: 70, area: [10, 5, 10], center: [0, 3.6, 0], color: "#fff2cc" });
       break;
     }
 

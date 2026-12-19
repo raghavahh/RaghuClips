@@ -51,6 +51,7 @@ RaghuClips/
     │   ├── propBuilders.ts              # 28 Sculptural Three.js Prop Builders (lathes, gears, neon, chandeliers, arches, vehicles)
     │   ├── propCatalog500.ts            # 500 PRECODED ANIMATED PROPS (10 categories × 50) + 1-line spawnProp(id) & searchProps()
     │   ├── locationLibrary.ts           # 20 PRECODED MOVIE-LEVEL 3D LOCATIONS + 1-line buildLocation(id)
+    │   ├── heroShip.ts                  # Parametric curved sailing ship hull (rails, stanchions, sails, rigging & wave float!)
     │   ├── sea.ts                       # GLSL animated painted ocean with buoyancy sea.height(), comma strokes & hull wakes
     │   ├── cloth.ts                     # Self-contained wind-billowing backlit cloth & striped sails
     │   ├── rope.ts                      # Single-draw-call catenary ropes, floor coils & swaying ratlines
