@@ -30,7 +30,8 @@ RaghuClips/
 │   ├── 05_AUDIO_CAPTIONS_AND_QA.md      # Telugu TTS, prep_voice.py, -14.1 LUFS audio, Telugu captions, 2K render & QA
 │   ├── 06_THREEJS_BLENDER_MASTERY.md    # Blender->Three.js mapping, GLSL shaders, GPU InstancedMesh weather & 1-line APIs
 │   ├── 07_ZEROCUT_FLIGHT_AND_VIRAL_LOOPS.md # Zero-cut FPV infinite loops (CUTS: 0) & open-loop/tricked-video playbook
-│   └── 08_TELUGU_35S_CIRCULAR_HOOKS_AND_PHYSICS.md # MANDATORY: 100% Telugu 35-40s Ending-First Question-Chain + Physics + 35-65mm Primes!
+│   ├── 08_TELUGU_35S_CIRCULAR_HOOKS_AND_PHYSICS.md # MANDATORY: 100% Telugu 35-40s Ending-First Question-Chain + Physics + 35-65mm Primes!
+│   └── 09_IN_THIS_TOWN_TELUGU_REELS.md  # MANDATORY: Viral "In This Town..." ("ఈ ఊర్లో...") Overhead-UI / Bizarre-Rule Underdog Hero Reels!
 ├── docs/                                # Verified 5-Try + Multi-Genre + Movie-Set visual proof stills
 └── engine/
     ├── index.ts                         # Single barrel export for the entire RaghuClips studio engine
