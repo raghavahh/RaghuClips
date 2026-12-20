@@ -10,7 +10,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(r"C:\PROJECTS\SHORTS PAGE")
-OUT_FINAL = ROOT / "VIDEOS RENDER" / "OUTPUTS VIDEOS ONLY"
+OUT_SHORTS = ROOT / "VIDEOS RENDER" / "OUTPUTS VIDEOS ONLY" / "SHORTS"
+OUT_LONG = ROOT / "VIDEOS RENDER" / "OUTPUTS VIDEOS ONLY" / "LONG VIDEOS"
 RAW = ROOT / "VIDEOS RENDER" / "VIDEOS RAW"
 COMPILER = ROOT / "RaghuClips" / "engine" / "compile_longform.py"
 FACTORY = ROOT / "RaghuClips" / "factory"
@@ -56,7 +57,7 @@ TITLES = {
 
 def mp4_for(letter: str) -> Path:
     name = EXISTING_4[letter] if letter in EXISTING_4 else EPISODES[letter]["out_name"]
-    return OUT_FINAL / name
+    return OUT_SHORTS / name
 
 
 def build_vol(vol_name: str, letters: list[str], out_filename: str):
@@ -73,7 +74,8 @@ def build_vol(vol_name: str, letters: list[str], out_filename: str):
 
     cfg_path = work_dir / "compilation.json"
     cfg_path.write_text(json.dumps({"card_duration_sec": 2.2, "end_screen_sec": 6.0, "chapters": chapters}, ensure_ascii=False, indent=2), encoding="utf-8")
-    out_mp4 = OUT_FINAL / out_filename
+    OUT_LONG.mkdir(parents=True, exist_ok=True)
+    out_mp4 = OUT_LONG / out_filename
     chapters_txt = work_dir / "chapters_timestamps.txt"
 
     subprocess.run(

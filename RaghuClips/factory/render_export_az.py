@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(r"C:\PROJECTS\SHORTS PAGE")
 RAW = ROOT / "VIDEOS RENDER" / "VIDEOS RAW"
-OUT_FINAL = ROOT / "VIDEOS RENDER" / "OUTPUTS VIDEOS ONLY"
+OUT_FINAL = ROOT / "VIDEOS RENDER" / "OUTPUTS VIDEOS ONLY" / "SHORTS"
 RENDER_CWD = RAW / "VASA_WARSHIP" / "render"
 FACTORY = ROOT / "RaghuClips" / "factory"
 sys.path.insert(0, str(FACTORY))

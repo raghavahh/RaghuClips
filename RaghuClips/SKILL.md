@@ -38,6 +38,7 @@ RaghuClips/
     ├── index.ts                         # Single barrel export for the entire RaghuClips studio engine
     ├── cinema/                          # BLENDER-LEVEL SHADERS, PHYSICS, 35-65mm PRIMES, ATMOSPHERE & MOTION
     │   ├── inThisTownKit.ts             # Floating 3D overhead badges (createOverheadTag with maxWidth), stylized town plaza & hero crown
+    │   ├── EeOorloActionShort.tsx       # CINEMA ACTION ENGINE v2: Full moving characters (walkAlongPath/runAlongPath/poseJump/poseSneak/poseDoubleTake/poseCollapseDefeat), 6 living reacting townspeople, 6-angle 35mm/50mm camera, animated hero props & real voice_rms lip-sync!
     │   ├── EeOorloAlphabetShort.tsx     # Bespoke 22-letter A-Z "ఈ ఊర్లో..." 3D world component (custom props, night fill, dynamic badges)
     │   ├── physicsEngine.ts             # Real Archimedes ship sinking, splash/bubble/debris FX, springs, rigid drops & crowd wave!
     │   ├── cinemaLenses.ts              # Locked 35mm (38°) / 50mm (27°) / 65mm (21°) prime lenses + anti-zoom-pumping auditor!
