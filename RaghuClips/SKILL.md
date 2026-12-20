@@ -6,10 +6,11 @@ description: Build 1-minute (55-62s) 100% TELUGU (తెలుగు) pure narra
 # RaghuClips — Blender-Level Pure Three.js 2.5D+3D Shorts Skill (`A–Z`)
 
 > **FIXED GLOBAL PLAN (MANDATORY FOR EVERY NEW SHORT FROM NOW ON):**
+> - **EXCLUSIVE FORMAT LOCK — 100% `"ఈ ఊర్లో..."` (`"In This Town..."`) TELUGU REELS ONLY:** Every new Short from now on MUST follow the viral **`"ఈ ఊర్లో..."`** (`"In This Town..."`) rule-world / overhead-badge / twist-loop format (`references/09_IN_THIS_TOWN_TELUGU_REELS.md`), opening in 0.8s with `"ఈ ఊర్లో..."` and closing with a seamless replay loop connector (`"...అందుకే,"` → `"ఈ ఊర్లో..."`) + Telugu CTA!
 > - **100% NATURAL SPOKEN TELUGU DUBBING (`తెలుగు` — ZERO ROBOTIC MONOTONE):** Use **`expressive_telugu_dub.py`** (line-by-line dynamic pitch + natural rate `+4%` to `+11%`, real multi-voice casting `te-IN-MohanNeural` + `te-IN-ShrutiNeural`, dramatic beat pauses, everyday conversational Telugu — NEVER rushed `+22%` flat news-reader TTS! — plus broadcast studio mic vocal EQ, OR real human voice `voice_human.m4a`).
-> - **SHOW WITH VISUALS, NOT TEXT BOARDS (STRICTLY BANNED: GIANT EXPLAINER SIGNBOARDS!):** NEVER explain a story by putting generic characters in front of a blue/green text signboard! Every single shot MUST be **custom-built specifically for that video** with bespoke 3D physical props, animated demonstrations, cutaways, physics particles, and visual action that tells the whole story even on MUTE!
-> - **2–3 SECOND KNOCKOUT HOOK + EMOTIONAL UNDERDOG-WINS HERO ARC + POWERFUL CTA (MANDATORY):** Open EVERY video in the **first 2–3 seconds** with a shocking humiliation/underdog contrast + instant visual action → build real struggle & sweat → deliver a **goosebumps "loser wins / hero rises" emotional triumph** → close with an **emotional identity CTA** (*"లైక్ కొట్టి సబ్‌స్క్రైబ్ చేసుకోండి!"*) so viewers feel inspired to hit Like & Subscribe!
-> - **1080P FULL HD (`1080×1920 @ 30fps`) PURE NARRATIVE MINI-MOVIES (`48–59s` — STRICTLY `<60s`!):** Gripping animated mini-movies with named characters, spoken multi-voice Telugu dialogue, physical set-piece action, and emotional triumph endings!
+> - **SHOW WITH VISUALS, NOT TEXT BOARDS (STRICTLY BANNED: GIANT EXPLAINER SIGNBOARDS!):** NEVER explain a story by putting generic characters in front of a blue/green text signboard! Every single shot MUST be **custom-built specifically for that video** with bespoke 3D physical props, floating 3D overhead status badges (`inThisTownKit.ts`), animated demonstrations, cutaways, physics particles, and visual action that tells the whole story even on MUTE!
+> - **2–3 SECOND KNOCKOUT HOOK + EMOTIONAL UNDERDOG-WINS / PLOT-TWIST PAYOFF + POWERFUL CTA (MANDATORY):** Open EVERY video in the **first 2–3 seconds** with a shocking bizarre-town rule / humiliation contrast + instant visual proof → build real escalation & stakes → deliver a **goosebumps "underdog wins / jaw-dropping twist"** → close with an **emotional Telugu CTA** (*"లైక్ కొట్టి సబ్‌స్క్రైబ్ చేసుకోండి!"*) + seamless loop!
+> - **1080P FULL HD (`1080×1920 @ 30fps`) PURE NARRATIVE MINI-MOVIES (`38–58s` — STRICTLY `<60s`!):** Gripping animated mini-movies with named characters, spoken multi-voice Telugu dialogue, bespoke 3D world props, and replay-loop endings!
 > - **REAL PHYSICS + LIVING CROWDS:** Hydrostatic physics, freezing/splash/smoke/debris FX, springs, rigid-body gravity (`physicsEngine.ts`) + watching/reacting crowds (`livingCrowd.ts`).
 > - **DISCIPLINED `35mm / 50mm / 65mm` PRIME LENSES ONLY:** **ZERO unnecessary zooming in and out!** Lock focal length per shot (`cinemaLenses.ts`) and move the camera physically like a real dolly/crane/steadicam.
 > - **CLEAN AUDIO:** Expressive multi-voice Telugu dubbing + realistic physics Foley SFX ONLY (`-14.1 LUFS`, NO background music by default).
@@ -36,6 +37,8 @@ RaghuClips/
 └── engine/
     ├── index.ts                         # Single barrel export for the entire RaghuClips studio engine
     ├── cinema/                          # BLENDER-LEVEL SHADERS, PHYSICS, 35-65mm PRIMES, ATMOSPHERE & MOTION
+    │   ├── inThisTownKit.ts             # Floating 3D overhead badges (createOverheadTag with maxWidth), stylized town plaza & hero crown
+    │   ├── EeOorloAlphabetShort.tsx     # Bespoke 22-letter A-Z "ఈ ఊర్లో..." 3D world component (custom props, night fill, dynamic badges)
     │   ├── physicsEngine.ts             # Real Archimedes ship sinking, splash/bubble/debris FX, springs, rigid drops & crowd wave!
     │   ├── cinemaLenses.ts              # Locked 35mm (38°) / 50mm (27°) / 65mm (21°) prime lenses + anti-zoom-pumping auditor!
     │   ├── cinemaMaterials.ts           # 2/3-band cel+Fresnel+spec, brushed metal, glass & GLSL fire/lava/hologram/aurora
