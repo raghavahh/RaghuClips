@@ -339,6 +339,146 @@ export const TELUGU_VIRAL_STORIES: TeluguNarrativeStory[] = [
       },
     ],
   },
+  {
+    id: "shani_shingnapur_te",
+    titleTe: "ఒక్క ఇంటికీ తలుపు లేని భారతీయ గ్రామం!",
+    titleEn: "Shani Shingnapur — The Village With No Doors",
+    uploadTitle100: "3,000 ఇళ్ళు, ఒక్క తలుపూ లేదు! 😱 శని సింగనాపూర్ రహస్యం #telugushorts #raghuclips",
+    targetDurationSec: 57,
+    hasDialogueQuotes: true,
+    beats: [
+      {
+        beatNo: 1,
+        timeWindowSec: [0, 9],
+        role: "SCENE_HOOK_ESTABLISH",
+        lens: "35mm",
+        teluguNarration:
+          "మహారాష్ట్రలో ఒక ఊరు ఉంది! అక్కడ మూడు వేల ఇళ్ళు ఉన్నాయి, కానీ ఒక్క ఇంటికీ తలుపు లేదు, ఒక్క తాళమూ లేదు!",
+        visualDirection:
+          "35mm vibrant sunlit Indian village street: rows of ochre-and-cream homes with wide-open empty doorways and gold brass pots visible right inside.",
+      },
+      {
+        beatNo: 2,
+        timeWindowSec: [9, 19],
+        role: "DISASTER_OR_INCITING_SPARK",
+        lens: "50mm",
+        teluguNarration:
+          "ఓ రాత్రి ఒక దొంగ నవ్వుకుంటూ లోపలికి దూరాడు, 'హహ, తాళమే లేదు, ఈరోజు పండగే!' అని బంగారం ఎత్తుకుని పరిగెత్తాడు. కానీ ఉదయం దాకా ఊరిలోనే తిరిగి దొరికిపోయాడు!",
+        visualDirection:
+          "50mm moonlit suspense: masked burglar sneaks into open doorway, grabs golden pot, spins confused in circles as 12 waking villagers surround him at sunrise.",
+      },
+      {
+        beatNo: 3,
+        timeWindowSec: [19, 30],
+        role: "CHARACTER_CONFLICT_DIALOGUE",
+        lens: "50mm",
+        teluguNarration:
+          "మూడు వందల ఏళ్ళ క్రితం, భారీ వరదలో ఒక నల్లని శని శిల కొట్టుకొచ్చింది. ఆ రాత్రి ఊరి పెద్ద కలలో ఒక గొంతు వినిపించింది, 'నన్ను గుడిలో బంధించకు, ఈ ఊరిని నేనే కాపాడతాను!'",
+        visualDirection:
+          "50mm stormy monsoon flood riverbank: villagers hauling the giant sacred black stone onto an open stone chautara pedestal glowing with warm golden oil lamps.",
+      },
+      {
+        beatNo: 4,
+        timeWindowSec: [30, 41],
+        role: "ESCALATION_SECRET_FLAW",
+        lens: "35mm",
+        teluguNarration:
+          "అప్పటి నుండి ఎవరూ తలుపు పెట్టలేదు! 2011లో అక్కడ ఒక బ్యాంక్ పెట్టిన మేనేజర్ అరిచాడు, 'ఇది బ్యాంక్, ఇనుప గేటు పెట్టాల్సిందే!' కానీ ఊరి జనం ఒప్పుకోలేదు!",
+        visualDirection:
+          "35mm modern Indian bank branch with glass entrance and ZERO padlocks: sweating bank manager waving iron lock while calm village elders shake their heads.",
+      },
+      {
+        beatNo: 5,
+        timeWindowSec: [41, 50],
+        role: "PHYSICAL_CLIMAX_ACTION",
+        lens: "50mm",
+        teluguNarration:
+          "ఇంకా విచిత్రం ఏంటంటే, అక్కడ కట్టిన పోలీస్ స్టేషన్ కూ తలుపు లేదు! ఇన్స్పెక్టర్ టీ తాగుతూ నవ్వుతూ చెప్పాడు, 'నాలుగేళ్ళలో ఒక్క దొంగతనం కేసు కూడా రాలేదు!'",
+        visualDirection:
+          "50mm open-door Police Station: smiling Khaki Inspector sipping hot chai beside a bold Telugu '0 కేసులు' chalkboard.",
+      },
+      {
+        beatNo: 6,
+        timeWindowSec: [50, 57],
+        role: "IRONIC_TWIST_PAYOFF",
+        lens: "65mm",
+        teluguNarration:
+          "మన ఊళ్ళో మూడు తాళాలు వేసినా భయం, కానీ శని సింగనాపూర్ లో నమ్మకమే అతిపెద్ద తాళం! మీరు ఈ ఊరిలో ఉండగలరా? కామెంట్ చేయండి!",
+        visualDirection:
+          "65mm golden sunset portrait over the glowing sacred stone and peaceful lockless village square as villagers smile proudly.",
+      },
+    ],
+  },
+  {
+    id: "building_turned_90_te",
+    titleTe: "లోపల జనం పనిచేస్తుండగానే 90° తిప్పిన బిల్డింగ్!",
+    titleEn: "They Rotated an 11,000-Ton Building 90 Degrees",
+    uploadTitle100: "లోపల 600 మంది పనిచేస్తుండగానే బిల్డింగ్ 90° తిప్పేశారు! 🤯 #telugushorts #raghuclips",
+    targetDurationSec: 57,
+    hasDialogueQuotes: true,
+    beats: [
+      {
+        beatNo: 1,
+        timeWindowSec: [0, 9],
+        role: "SCENE_HOOK_ESTABLISH",
+        lens: "35mm",
+        teluguNarration:
+          "1930, అమెరికాలో ఎనిమిది అంతస్తుల భారీ బిల్డింగ్ ను కూల్చకుండా, ఏకంగా తొంభై డిగ్రీలు తిప్పేశారు! అది కూడా లోపల ఆరు వందల మంది పనిచేస్తుండగానే!",
+        visualDirection:
+          "35mm bustling 1930s city block: towering 8-story brick headquarters sitting on giant steel rollers with office workers visible through lit windows.",
+      },
+      {
+        beatNo: 2,
+        timeWindowSec: [9, 19],
+        role: "DISASTER_OR_INCITING_SPARK",
+        lens: "50mm",
+        teluguNarration:
+          "ఇండియానా బెల్ టెలిఫోన్ కంపెనీకి కొత్త హెడ్ క్వార్టర్స్ కావాలి. బాస్ అరిచాడు, 'ఈ పాత బిల్డింగ్ కూల్చేస్తే రాష్ట్రం మొత్తం ఫోన్ లైన్లు ఆగిపోతాయి!'",
+        visualDirection:
+          "50mm stressed telecom boss slamming blueprint desk while hundreds of glowing telephone switchboard cables pulse behind him.",
+      },
+      {
+        beatNo: 3,
+        timeWindowSec: [19, 30],
+        role: "CHARACTER_CONFLICT_DIALOGUE",
+        lens: "50mm",
+        teluguNarration:
+          "అప్పుడు చీఫ్ ఇంజనీర్ ఆర్కిటెక్ట్ నవ్వుతూ అన్నాడు, 'కూల్చొద్దు సార్, బిల్డింగ్ మొత్తాన్ని పక్కకు జరుపుదాం!' అందరూ పిచ్చివాడని నవ్వారు!",
+        visualDirection:
+          "50mm confident engineer holding a toy wooden block and rotating it 90 degrees on a drafting table as board members laugh in disbelief.",
+      },
+      {
+        beatNo: 4,
+        timeWindowSec: [30, 41],
+        role: "ESCALATION_SECRET_FLAW",
+        lens: "35mm",
+        teluguNarration:
+          "పదకొండు వేల టన్నుల బిల్డింగ్ కింద ఇనుప రోలర్లు, హైడ్రాలిక్ జాకులు పెట్టారు! గ్యాస్, కరెంటు, ఫోన్ కేబుల్స్ అన్నీ ఫ్లెక్సిబుల్ పైపులతో కలిపారు!",
+        visualDirection:
+          "35mm dramatic foundation cutaway: hydraulic jacks lifting massive brick pillars onto gleaming steel rollers with flexible glowing cables.",
+      },
+      {
+        beatNo: 5,
+        timeWindowSec: [41, 50],
+        role: "PHYSICAL_CLIMAX_ACTION",
+        lens: "50mm",
+        teluguNarration:
+          "నెల రోజుల పాటు గంటకు పదిహేను అంగుళాల వేగంతో బిల్డింగ్ తిరిగింది! లోపల టైపిస్ట్ 'అరే, కిటికీలో రోడ్డు మారిపోయిందేంటి?' అని ఆశ్చర్యపోయింది!",
+        visualDirection:
+          "50mm smooth time-lapse rotation of the entire 8-story building turning 90 degrees while an office clerk's coffee cup stays dead-still without spilling a drop!",
+      },
+      {
+        beatNo: 6,
+        timeWindowSec: [50, 57],
+        role: "IRONIC_TWIST_PAYOFF",
+        lens: "65mm",
+        teluguNarration:
+          "ఒక్క ఫోన్ కాల్ కట్ కాలేదు, ఒక్క కాఫీ కప్పు ఒలికిపోలేదు! ఇలాంటి ఇంజనీరింగ్ అద్భుతం మీరు ఎప్పుడైనా విన్నారా? కామెంట్ చేయండి!",
+        visualDirection:
+          "65mm hero reveal of the rotated headquarters gleaming in golden sunlight as crowds cheer along the avenue.",
+      },
+    ],
+  },
 ];
 
 export function auditAllTeluguStories(): {

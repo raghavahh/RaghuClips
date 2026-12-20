@@ -42,15 +42,37 @@ def main() -> None:
     ep_dir = args[0]
     src_dir = args[1] if len(args) > 1 else None
     v_dir = os.path.join(ep_dir, "voice")
-    mp3 = os.path.join(v_dir, "voice_raw.mp3")
     wav = os.path.join(v_dir, "voice.wav")
     tts_words_path = os.path.join(v_dir, "words_tts.json")
 
-    raw_dur = get_duration_sec(mp3)
+    # Priority 0: Real human recording (phone mic / studio mic) for 100% bulletproof YPP monetization!
+    human_src = None
+    for ext in ("voice_human.wav", "voice_human.m4a", "voice_human.mp3"):
+        cand = os.path.join(v_dir, ext)
+        if os.path.isfile(cand):
+            human_src = cand
+            break
+
+    if human_src:
+        src_audio = human_src
+        af_chain = (
+            "highpass=f=85,"
+            "afftdn=nf=-24,"
+            "acompressor=threshold=-18dB:ratio=3.2:attack=8:release=120,"
+            "equalizer=f=3000:t=q:w=1.2:g=2.5,"
+            "silenceremove=start_periods=1:start_silence=0.03:start_threshold=-38dB,"
+            "loudnorm=I=-15:TP=-1.5:LRA=8"
+        )
+        print(f"Using REAL HUMAN VOICE (Studio Mastered): {human_src}")
+    else:
+        src_audio = os.path.join(v_dir, "voice_raw.mp3")
+        af_chain = "silenceremove=start_periods=1:start_silence=0.03:start_threshold=-45dB"
+
+    raw_dur = get_duration_sec(src_audio)
     subprocess.run(
         [
-            "ffmpeg", "-y", "-v", "error", "-i", mp3,
-            "-af", "silenceremove=start_periods=1:start_silence=0.03:start_threshold=-45dB",
+            "ffmpeg", "-y", "-v", "error", "-i", src_audio,
+            "-af", af_chain,
             "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", wav,
         ],
         check=True,
@@ -60,7 +82,7 @@ def main() -> None:
     total_f = int(math.ceil((dur + 0.12) * 30))
 
     words = []
-    if os.path.isfile(tts_words_path):
+    if not human_src and os.path.isfile(tts_words_path):
         # Exact native Telugu Unicode timings from edge-tts WordBoundary!
         raw_words = json.load(open(tts_words_path, "r", encoding="utf-8"))
         for w in raw_words:
