@@ -6,11 +6,12 @@ description: Build 1-minute (55-62s) 100% TELUGU (తెలుగు) pure narra
 # RaghuClips — Blender-Level Pure Three.js 2.5D+3D Shorts Skill (`A–Z`)
 
 > **FIXED GLOBAL PLAN (MANDATORY FOR EVERY NEW SHORT FROM NOW ON):**
-> - **100% TELUGU ONLY (`తెలుగు`):** Natural conversational spoken Telugu storytelling, Telugu TTS (`te-IN-MohanNeural` / `te-IN-ShrutiNeural`), and crisp Telugu Unicode word-sync captions (`Noto Sans Telugu` / `Nirmala UI`).
-> - **1-MINUTE (`55–62 SECONDS`) PURE NARRATIVE STORYTELLING:** Tell a gripping **60-second animated mini-movie** with named characters, spoken in-character Telugu dialogue quotes, rising human conflict, physical set-piece action, and an ironic twist ending! **NEVER sound like a dry quiz or Wikipedia explainer!**
-> - **REAL PHYSICS + LIVING CROWDS:** Hydrostatic sinking physics, foaming water spray, bubbles, debris, spring-dampers, rigid-body gravity (`physicsEngine.ts`) + `12–24+` watching/cheering/gasping spectators (`livingCrowd.ts`).
+> - **100% NATURAL SPOKEN TELUGU DUBBING (`తెలుగు` — ZERO ROBOTIC MONOTONE):** Use **`expressive_telugu_dub.py`** (line-by-line dynamic pitch + natural rate `+4%` to `+11%`, real multi-voice casting `te-IN-MohanNeural` + `te-IN-ShrutiNeural`, dramatic beat pauses, everyday conversational Telugu — NEVER rushed `+22%` flat news-reader TTS! — plus broadcast studio mic vocal EQ, OR real human voice `voice_human.m4a`).
+> - **SHOW WITH VISUALS, NOT TEXT BOARDS (STRICTLY BANNED: GIANT EXPLAINER SIGNBOARDS!):** NEVER explain a story by putting generic characters in front of a blue/green text signboard! Every single shot MUST be **custom-built specifically for that video** with bespoke 3D physical props, animated demonstrations, cutaways, physics particles, and visual action that tells the whole story even on MUTE!
+> - **1080P FULL HD (`1080×1920 @ 30fps`) PURE NARRATIVE MINI-MOVIES (`48–60s`):** Gripping animated mini-movies with named characters, spoken multi-voice Telugu dialogue, physical set-piece action, and ironic twist endings!
+> - **REAL PHYSICS + LIVING CROWDS:** Hydrostatic physics, freezing/splash/smoke/debris FX, springs, rigid-body gravity (`physicsEngine.ts`) + watching/reacting crowds (`livingCrowd.ts`).
 > - **DISCIPLINED `35mm / 50mm / 65mm` PRIME LENSES ONLY:** **ZERO unnecessary zooming in and out!** Lock focal length per shot (`cinemaLenses.ts`) and move the camera physically like a real dolly/crane/steadicam.
-> - **CLEAN AUDIO:** Expressive Telugu narration + realistic physics Foley SFX ONLY (`-14.1 LUFS`, NO background music by default).
+> - **CLEAN AUDIO:** Expressive multi-voice Telugu dubbing + realistic physics Foley SFX ONLY (`-14.1 LUFS`, NO background music by default).
 
 ---
 
